@@ -300,7 +300,10 @@ test("launching something that is already running uses its window instead of ask
       listWindows: async () => [
         { WindowHandle: 3607104, ProcessName: "Spotify", MainWindowTitle: "Spotify Free", Bounds: { width: 1600, height: 1200 } },
         { WindowHandle: 99, ProcessName: "explorer", MainWindowTitle: "Program Manager", Bounds: { width: 2880, height: 1800 } }
-      ]
+      ],
+      // Read AFTER the activation: the window list above predates it, so only
+      // this can say the window came forward (see provenance.js).
+      getForegroundWindow: async () => ({ windowId: "3607104", processName: "Spotify", title: "Spotify Free" })
     }
   });
 
@@ -311,16 +314,26 @@ test("launching something that is already running uses its window instead of ask
   assert.match(result.text, /ALREADY RUNNING/);
   assert.match(result.text, /3607104/);
 
-  // Nothing of that name is open, so it really does have to be launched.
+  // Nothing of that name is open, so it really does have to be launched — and
+  // afterwards its window is in the list, which is what confirms it. (An empty
+  // list is a reader that did not answer; see windowInList.)
+  let launchedYet = false;
   const cold = buildToolset({
     registry: {
       get: (name) => ({
-        execute: async () => (name === "application.launch"
-          ? { application: "inkscape", windowIdentity: { windowId: "5" }, before: { windowIds: [] } }
-          : { performed: true })
+        execute: async () => {
+          if (name !== "application.launch") return { performed: true };
+          launchedYet = true;
+          return { application: "inkscape", windowIdentity: { windowId: "5" }, before: { windowIds: [] } };
+        }
       })
     },
-    adapter: { listWindows: async () => [] }
+    adapter: {
+      listWindows: async () => [
+        { WindowHandle: 99, ProcessName: "explorer", MainWindowTitle: "Program Manager" },
+        ...(launchedYet ? [{ WindowHandle: 5, ProcessName: "inkscape", MainWindowTitle: "Inkscape" }] : [])
+      ]
+    }
   });
   const launched = await cold.execute("launch", { application: "inkscape" });
   assert.match(launched.text, /opened a new window/);
@@ -947,10 +960,15 @@ test("a bare key name reaches the automation host as a keystroke", async () => {
 // Live, asked for Señorita while Hamari Adhuri Kahani was already playing, this
 // reported `Playing "Hamari Adhuri Kahani"` as a success — twice.
 test("playing a track reports a mismatch instead of the track already playing", async () => {
+  // The window list is the independent reading: Spotify titles its window with
+  // the track only while it plays, and the tool reads that title through a
+  // separate call after the play call returns (see provenance.js).
   const make = (nowPlaying) => buildToolset({
     registry: {
-      get: () => ({
-        execute: async () => ({ available: true, playback: { playing: true, nowPlaying } })
+      get: (name) => ({
+        execute: async () => (name === "window.enumerate"
+          ? { windows: [{ WindowHandle: 12, ProcessName: "Spotify", MainWindowTitle: nowPlaying }] }
+          : { available: true, playback: { playing: true, nowPlaying } })
       })
     },
     adapter: {}

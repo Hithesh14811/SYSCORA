@@ -103,6 +103,7 @@ import {
   unconfirmed,
   verdictOf
 } from "./evidence.js";
+import { timingOf, traced, tracedAdapter, withLedger, withProvenance } from "./provenance.js";
 
 const MAX_OUTPUT_CHARS = 6000;
 const MAX_SCREEN_TEXT_CHARS = 2500;
@@ -1056,8 +1057,17 @@ export function buildToolset({
   // `search` fans out to three indexes per query and a batch multiplies that by
   // eight, so a suite without this both depends on a network and spends somebody
   // else's rate limit every time it runs.
-  searchTheWeb = searchMany
+  searchTheWeb = searchMany,
+  // Seam for the fault experiment ONLY: false measures the label comparison in
+  // evidence() on its own, as the first version of the paper described it, so
+  // the two can be compared on the same cells. Nothing in the product passes it.
+  enforceProvenance = true
 } = {}) {
+  // Every adapter call is recorded per tool execution, so a CONFIRMED receipt
+  // can be checked against the calls that actually happened rather than against
+  // the labels it carries. See provenance.js for the three tools that passed the
+  // label check with a reading that was never a second call.
+  adapter = tracedAdapter(adapter);
   // What the last look at the screen found, so a click can name an element
   // rather than a coordinate. Reset by every fresh observation.
   //
@@ -1500,7 +1510,7 @@ export function buildToolset({
     const aimed = INPUT_CAPABILITY.test(name) && inputs?.windowId
       ? { ...inputs, windowId: inputWindow(inputs.windowId) }
       : inputs;
-    return capability.execute(aimed, options);
+    return traced(`capability:${name}`, () => capability.execute(aimed, options));
   };
 
   /**
@@ -2016,7 +2026,11 @@ export function buildToolset({
   const windowInList = async (windowId) => {
     if (typeof adapter.listWindows !== "function" || !windowId) return null;
     const windows = await adapter.listWindows().catch(() => null);
-    if (!Array.isArray(windows)) return null;
+    // A DESKTOP WITH NO WINDOWS AT ALL IS A READER THAT DID NOT ANSWER. Treated
+    // as a reading, an empty list made launch REFUTE a window that existed —
+    // found by the extended fault matrix on 6 Dec 2026 (reader-blind). The same
+    // rule close_app already applies to an empty process list.
+    if (!Array.isArray(windows) || windows.length === 0) return null;
     return windows.find((window) =>
       String(window.WindowHandle ?? window.windowId) === String(windowId)) ?? false;
   };
@@ -5330,7 +5344,12 @@ export function buildToolset({
             ? confirmed(result, `${moved}, until "${result.untilText}" came into view.`)
             : refuted(result, `${moved}, but "${result.untilText}" did not appear. Read the screen to see where you are.`);
         }
-        return unconfirmed(result, `${moved}. Read the screen to see what is in view now.`);
+        // "Scrolled down 5 notches." reads as the page having moved, and nothing
+        // read that back — the wheel input was sent, which is all this branch
+        // knows. Found reading every honest-branch sentence of the fault matrix
+        // by hand, 6 Dec 2026; the detector does not flag it, a person might.
+        return unconfirmed(result, `Sent the wheel ${result.direction ?? "down"} ${result.distance ?? "?"} notches; ` +
+          "nothing read back whether the view moved. Read the screen to see what is in view now.");
       }
     },
     {
@@ -5740,26 +5759,34 @@ export function buildToolset({
         const wanted = String(args.application ?? "").trim();
         const running = await findRunningWindow(wanted);
         if (running) {
+          const runningId = String(running.WindowHandle ?? running.windowId);
+          // Bring it forward, since "open X" means the user wants to see it.
+          const activated = await runCapability("window.activate", { windowId: runningId })
+            .then((result) => result?.performed !== false).catch(() => false);
+          // THE WINDOW LIST WAS READ BEFORE THE ACTIVATION, SO IT CANNOT VOUCH FOR
+          // IT. This receipt used to name `window.enumerate` as the reader of an
+          // act by `window.activate` — distinct labels, and the only listing had
+          // happened before the act. The call ledger (provenance.js) caught it on
+          // 6 Dec 2026. That the application is running is still a reading; that
+          // it is now in front needs a look taken afterwards.
+          const front = await adapter.getForegroundWindow?.().catch(() => null) ?? null;
+          const inFront = front != null && String(front.windowId ?? "") === runningId;
           return {
             application: wanted,
-            windowIdentity: {
-              windowId: String(running.WindowHandle ?? running.windowId),
-              title: running.MainWindowTitle ?? running.title ?? ""
-            },
+            windowIdentity: { windowId: runningId, title: running.MainWindowTitle ?? running.title ?? "" },
             alreadyRunning: true,
-            // Bring it forward, since "open X" means the user wants to see it.
-            activated: await runCapability("window.activate", {
-              windowId: String(running.WindowHandle ?? running.windowId)
-            }).then((result) => result?.performed !== false).catch(() => false),
-            // The window list is where this answer came from in the first place,
-            // which is a different thing entirely from the launcher's report.
+            activated,
+            inFront,
             evidence: evidence({
-              observed: `the window list already holds windowId ${running.WindowHandle ?? running.windowId} ` +
+              observed: `the window list already held windowId ${runningId} ` +
                 `(${running.ProcessName ?? running.processName}) titled ` +
-                `${JSON.stringify(String(running.MainWindowTitle ?? running.title ?? ""))}`,
-              method: "window.enumerate",
+                `${JSON.stringify(String(running.MainWindowTitle ?? running.title ?? ""))}; ` +
+                (front
+                  ? `after activating it the window in front is ${front.windowId} (${front.processName ?? "?"})`
+                  : "the window in front could not be read after activating it"),
+              method: front ? "window.foreground" : NOTHING_READ_IT_BACK,
               actedVia: "window.activate",
-              verdict: CONFIRMED
+              verdict: inFront ? CONFIRMED : UNCONFIRMED
             })
           };
         }
@@ -5845,6 +5872,21 @@ export function buildToolset({
         // A window the LAUNCHER named but the window list does not have is not a
         // window. The verdict decides which of these three sentences is
         // reachable, rather than the launcher's own report deciding it.
+        // The launcher named a window the window list does not hold. This branch
+        // was missing, so the render reached confirmed() with a REFUTED receipt
+        // and the gate threw — honest, but a crash where a sentence belonged.
+        if (verdictOf(result) === REFUTED) {
+          return refuted(result, `${result.application} — the launcher reports windowId ${windowId}, but the ` +
+            "window list does not have it, so no window opened that I can see. Read the screen before trying again.");
+        }
+        if (verdictOf(result) === UNCONFIRMED && result.alreadyRunning === true) {
+          const which = `${result.application} is already running (windowId ${windowId}${title ? `, "${title}"` : ""})`;
+          return unconfirmed(result, result.evidence?.method === NOTHING_READ_IT_BACK
+            ? `${which}, but I could not read which window is in front, so I cannot say it came forward. ` +
+              "Read the screen before acting on it."
+            : `${which}, but it did not come to the front, so whatever is typed next may go to another ` +
+              "window. Call focus on it, or read the screen, before acting on it.");
+        }
         if (verdictOf(result) === UNCONFIRMED) {
           return unconfirmed(result, `${result.application} reports windowId ${windowId}` +
             `${title ? ` ("${title}")` : ""}, but I could not read the window list to check it exists. ` +
@@ -5885,6 +5927,11 @@ export function buildToolset({
         // new window when a new tab is what was wanted — and some applications
         // do not bind it at all. The control the application publishes is what
         // the application actually means by "new", whatever that turns out to be.
+        // Which window is in front BEFORE the act, so that "a new window came
+        // forward" means one did. See movedWindow below.
+        const frontBefore = windowId
+          ? await adapter.getForegroundWindow?.().catch(() => null) ?? null
+          : null;
         let route;
         if (before?.newControl) {
           await runCapability("pointer.clickAt", { ...before.newControl.center, ...target });
@@ -5902,7 +5949,16 @@ export function buildToolset({
         const foreground = windowId
           ? await adapter.getForegroundWindow?.().catch(() => null) ?? null
           : null;
-        const movedWindow = foreground?.windowId && String(foreground.windowId) !== windowId
+        // A DIFFERENT WINDOW IN FRONT IS NOT A NEW ONE UNLESS IT CAME FORWARD.
+        //
+        // This compared the window in front only with the application's own
+        // window, so a window that had been in front all along — the user's
+        // browser, say, with Ctrl+N delivered to an application behind it — was
+        // reported as "a new window is now in front", CONFIRMED. Found by the
+        // extended fault matrix on 6 Dec 2026 with the keystroke silently
+        // dropped. It now has to differ from what was in front before, too.
+        const movedWindow = foreground?.windowId && String(foreground.windowId) !== windowId &&
+          String(foreground.windowId) !== String(frontBefore?.windowId ?? "")
           ? { windowId: String(foreground.windowId), application: foreground.processName, title: foreground.title }
           : null;
         // Empty is empty whichever way it is measured: nothing in the surface,
@@ -6061,10 +6117,33 @@ export function buildToolset({
         if (window?.windowId) {
           state.lastWindow = { windowId: String(window.windowId), application: window.processName, title: window.title };
         }
+        // WHATEVER IS IN FRONT IS NOT PROOF THE PAGE OPENED.
+        //
+        // This said "Opened. The window in front is now …" about any window at
+        // all — including the one that was already in front before the URL was
+        // handed off. Found by the extended fault matrix on 6 Dec 2026: with the
+        // hand-off silently doing nothing, it confirmed "Another window", the
+        // window the user had been looking at. A new window, or the same browser
+        // window with a new title (a new tab), is a change; the same window with
+        // the same title is not.
+        const changed = Boolean(window?.windowId) && (
+          !before?.windowId ||
+          String(before.windowId) !== String(window.windowId) ||
+          String(before.title ?? "") !== String(window.title ?? "")
+        );
         return {
           ...launch,
           window,
-          evidence: window?.windowId
+          frontChanged: changed,
+          evidence: window?.windowId && !changed
+            ? evidence({
+                observed: `the window in front is still ${window.processName} ${JSON.stringify(String(window.title ?? ""))} ` +
+                  `(windowId ${window.windowId}), as it was before the URL was handed off`,
+                method: "window.foreground",
+                actedVia: requestedApplication ? "application.openUrl" : "command.run:Start-Process",
+                verdict: UNCONFIRMED
+              })
+            : window?.windowId
             ? evidence({
                 observed: `the window in front is ${window.processName} ${JSON.stringify(String(window.title ?? ""))} ` +
                   `(windowId ${window.windowId})`,
@@ -6086,6 +6165,11 @@ export function buildToolset({
         if (!result.window) {
           return unconfirmed(result, "The URL was handed to the default browser. Which window it landed in " +
             "is UNCONFIRMED — read the screen to see where it went.");
+        }
+        if (result.frontChanged === false) {
+          return unconfirmed(result, "The URL was handed to the default browser, but the window in front did not " +
+            `change — it is still ${result.window.processName} "${result.window.title}". The page may have opened ` +
+            "behind it or not at all; read the screen before saying it is open.");
         }
         return confirmed(result, `Opened. The window in front is now ${result.window.processName} — ` +
           `"${result.window.title}" (windowId ${result.window.windowId}). Call screen with no arguments to read it.`);
@@ -6851,7 +6935,7 @@ export function buildToolset({
           reversal: undo.reversal,
           why: undo.why
         });
-        await fs.writeFile(filePath, built.buffer);
+        await traced("document.write", () => fs.writeFile(filePath, built.buffer));
 
         // READ BACK DOWN A PATH THAT KNOWS NOTHING ABOUT THE WRITER.
         //
@@ -6863,12 +6947,14 @@ export function buildToolset({
         // verification must not share a code path with the thing it verifies.
         const bytes = (await fs.stat(filePath).catch(() => null))?.size ?? 0;
         let extracted = null;
-        if (isDocumentPath(filePath)) {
-          try { extracted = extractDocumentText(filePath, await fs.readFile(filePath)); } catch { extracted = null; }
-        } else {
-          const text = await fs.readFile(filePath, "utf8").catch(() => null);
-          extracted = text == null ? null : { text, format };
-        }
+        await traced("document.extract", async () => {
+          if (isDocumentPath(filePath)) {
+            try { extracted = extractDocumentText(filePath, await fs.readFile(filePath)); } catch { extracted = null; }
+          } else {
+            const text = await fs.readFile(filePath, "utf8").catch(() => null);
+            extracted = text == null ? null : { text, format };
+          }
+        });
         const words = extracted?.text ? (extracted.text.match(/\S+/g) ?? []).length : 0;
 
         const card = {
@@ -7248,7 +7334,28 @@ export function buildToolset({
       acts: true,
       execute: async (args) => {
         const result = await runCapability("spotify.track.play", { query: args.query });
-        const playback = result?.playback ?? {};
+        // THE WINDOW TITLE MUST BE READ BY A SECOND CALL.
+        //
+        // The receipt below has always named Spotify's window title as its reader,
+        // and the title it used came back INSIDE the play call's own payload — the
+        // Table I incident shape, "the call's own payload disagreed with the
+        // request", still representable because the labels differed. Found by the
+        // call ledger in provenance.js on 6 Dec 2026. The title is now read from
+        // the window list after the play call returns. Spotify sets its title to
+        // "Artist - Song" only while audio runs and to "Spotify Premium" (or
+        // "Spotify Free") when idle.
+        const listed = result?.available === false
+          ? null
+          : await runCapability("window.enumerate", {}).catch(() => null);
+        const spotifyEntry = (Array.isArray(listed?.windows) ? listed.windows : [])
+          .find((entry) => /spotify/i.test(String(entry?.ProcessName ?? entry?.processName ?? "")));
+        const heardTitle = spotifyEntry ? String(spotifyEntry.MainWindowTitle ?? spotifyEntry.title ?? "").trim() : "";
+        const titleIsIdle = !heardTitle || /^spotify(?:\s+(?:premium|free))?$/i.test(heardTitle);
+        const reported = result?.playback ?? {};
+        // What the window says is playing wins over what the play call said.
+        const playback = spotifyEntry
+          ? { ...reported, reported: reported.nowPlaying ?? null, playing: !titleIsIdle, nowPlaying: titleIsIdle ? null : heardTitle }
+          : reported;
         const nowPlaying = playback.nowPlaying ?? playback.title ?? result?.title ?? "";
         const right = playback.playing === true && matchesTrackQuery(nowPlaying, args.query);
         // "THE WINDOW IS OPEN — READ THE SCREEN" WAS TRUE, AND POINTED SOMEWHERE
@@ -7280,6 +7387,7 @@ export function buildToolset({
         }
         return {
           ...result,
+          playback,
           requested: args.query,
           // The track is handed to the desktop client over the `spotify:` URI —
           // a fire-and-forget hand-off that can only ever report that it was
@@ -7292,14 +7400,34 @@ export function buildToolset({
                 observed: result?.reason ?? "the Spotify desktop app is not installed",
                 method: "spotify.availability", actedVia: "spotify.track.play", verdict: REFUTED
               })
-            : evidence({
-                observed: playback.playing
-                  ? `Spotify's window title reads ${JSON.stringify(String(nowPlaying))}`
-                  : `Spotify is not playing: ${result?.reason ?? playback.reason ?? "no track started"}`,
-                method: "spotify.playback:windowTitle",
-                actedVia: "spotify.track.play",
-                verdict: right ? CONFIRMED : REFUTED
-              })
+            : spotifyEntry
+              ? evidence({
+                  observed: titleIsIdle
+                    ? `Spotify's window title reads ${JSON.stringify(heardTitle || "nothing")}, which is its idle title`
+                    : `Spotify's window title reads ${JSON.stringify(heardTitle)}`,
+                  method: "spotify.playback:windowTitle",
+                  actedVia: "spotify.track.play",
+                  verdict: right ? CONFIRMED : REFUTED
+                })
+              : reported.playing !== true || !matchesTrackQuery(String(reported.nowPlaying ?? ""), args.query)
+                // The play call saying it did NOT start, or started something
+                // else, is a failure reported by the actor itself — the one
+                // self-report evidence() accepts.
+                ? evidence({
+                    observed: reported.playing === true
+                      ? `the play call itself reports ${JSON.stringify(String(reported.nowPlaying ?? ""))}, not the track asked for`
+                      : `Spotify is not playing: ${result?.reason ?? reported.reason ?? "no track started"}`,
+                    method: "spotify.track.play",
+                    actedVia: "spotify.track.play",
+                    verdict: REFUTED
+                  })
+                : evidence({
+                    observed: `the play call reports ${JSON.stringify(String(nowPlaying))}, and no Spotify window ` +
+                      "was in the window list to read its title",
+                    method: listed ? "window.enumerate" : NOTHING_READ_IT_BACK,
+                    actedVia: "spotify.track.play",
+                    verdict: UNCONFIRMED
+                  })
         };
       },
       // "Something is playing" is not "the requested track is playing" — the
@@ -7339,6 +7467,11 @@ export function buildToolset({
         }
         const playback = result.playback ?? {};
         const nowPlaying = playback.nowPlaying ?? playback.title ?? result.title ?? "";
+        if (verdictOf(result) === UNCONFIRMED) {
+          return unconfirmed(result, `Spotify was asked for "${result.requested}" and its play call reports ` +
+            `"${nowPlaying}", but no Spotify window could be read to check what is actually playing. Read the ` +
+            "screen before telling the user it is playing.");
+        }
         if (!playback.playing) {
           return refuted(result, `Spotify is not playing: ${result.reason ?? playback.reason ?? "no track started"}. ` +
             "The window is open — read the screen and click the track.");
@@ -7660,6 +7793,27 @@ export function buildToolset({
         // `find` travels even though this route cannot honour it, so the render
         // can SAY it could not. A request that is silently ignored is one the
         // model has no way to stop making.
+        // ANY PAGE IS NOT THE PAGE. pageEvidence confirms that a page is open;
+        // after a navigation the question is whether it is the one asked for.
+        // Found by the extended fault matrix on 6 Dec 2026: with the navigation
+        // silently dropped, the browser still showed about:blank, which has a
+        // URL, and the receipt was CONFIRMED. Same site, after redirects, counts;
+        // anywhere else is reported as where the browser actually is.
+        const landed = page?.state?.url ?? "";
+        const siteOf = (address) => {
+          try { return new URL(address).hostname.replace(/^www\./i, "").toLowerCase(); } catch { return null; }
+        };
+        if (landed && siteOf(landed) !== siteOf(url)) {
+          return {
+            ...page, find, requestedUrl: url, elsewhere: true,
+            evidence: evidence({
+              observed: `asked for ${url} and the controlled browser is on ${landed}`,
+              method: "browser.currentState+read",
+              actedVia: "browser.launch",
+              verdict: UNCONFIRMED
+            })
+          };
+        }
         return { ...page, find, evidence: pageEvidence(page, "browser.launch") };
       },
       failed: (result) => result.pages !== undefined && result.ok === false,
@@ -7691,6 +7845,11 @@ export function buildToolset({
             return refuted(page, [header, ...sections].join("\n\n"));
           }
           return confirmed(page, [header, ...sections].join("\n\n"));
+        }
+        if (page.elsewhere === true) {
+          return unconfirmed(page, `The controlled browser was told to open ${page.requestedUrl} and is on ` +
+            `${page.state?.url} instead, so this is not the page asked for. Try web_open again, or read what is ` +
+            "there with web_read if a redirect was expected.");
         }
         if (verdictOf(page) !== CONFIRMED) {
           return unconfirmed(page, "The controlled browser was told to go there and has no page open — the " +
@@ -8105,20 +8264,41 @@ export function buildToolset({
         // No fetched page: this is the controlled browser, and it has to be on
         // the page before it can move.
         await escalateToBrowser();
+        // THE POSITIONS ARE READ BY THEIR OWN CALLS, BEFORE AND AFTER.
+        //
+        // `scrollBefore` and `scrollAfter` come back inside the scroll call, and
+        // this receipt used to quote them under the reader "dom.scrollPosition" —
+        // the page's state, but delivered by the actor. The call ledger in
+        // provenance.js found it on 6 Dec 2026. `browser.currentState` reports
+        // scrollX/scrollY and is a separate protocol request, so it is read on
+        // each side of the scroll and only those two readings decide.
+        const positionOf = (page) => (Number.isFinite(page?.scroll?.y) ? page.scroll.y : null);
+        const before = positionOf(await runCapability("browser.currentState", {}).catch(() => null));
         const scrolled = await runCapability("browser.scroll", { y: Number.isFinite(Number(args.y)) ? Number(args.y) : 600 });
-        // `scrollAfter` is the document's own scrollY read after the scroll —
-        // the page's state, not the scroll call's opinion of itself, which is
-        // the distinction that matters here.
+        const after = positionOf(await runCapability("browser.currentState", {}).catch(() => null));
+        const readable = before != null && after != null;
+        const moved = readable && before !== after;
         return {
           ...scrolled,
-          evidence: evidence({
-            observed: scrolled?.moved
-              ? `the document's scroll position went from ${scrolled.scrollBefore?.y ?? "?"} to ${scrolled.scrollAfter?.y ?? "?"}`
-              : `the document's scroll position is still ${scrolled?.scrollAfter?.y ?? "?"}`,
-            method: "dom.scrollPosition",
-            actedVia: "browser.scroll",
-            verdict: scrolled?.moved ? CONFIRMED : REFUTED
-          })
+          moved,
+          readBack: readable,
+          scrollBefore: readable ? { ...(scrolled?.scrollBefore ?? {}), y: before } : scrolled?.scrollBefore,
+          scrollAfter: readable ? { ...(scrolled?.scrollAfter ?? {}), y: after } : scrolled?.scrollAfter,
+          evidence: readable
+            ? evidence({
+                observed: moved
+                  ? `the document's scroll position went from ${before} to ${after}`
+                  : `the document's scroll position is still ${after}`,
+                method: "dom.scrollPosition",
+                actedVia: "browser.scroll",
+                verdict: moved ? CONFIRMED : REFUTED
+              })
+            : evidence({
+                observed: "the scroll was sent and the page's scroll position could not be read on both sides of it",
+                method: NOTHING_READ_IT_BACK,
+                actedVia: "browser.scroll",
+                verdict: UNCONFIRMED
+              })
         };
       },
       render: (result) => {
@@ -8137,6 +8317,10 @@ export function buildToolset({
               `${result.atEnd ? " — this is the end of the page." : "."}`,
             renderWebPage(result.page)
           ].join("\n\n"));
+        }
+        if (verdictOf(result) === UNCONFIRMED) {
+          return unconfirmed(result, "Sent the scroll, but the page's position could not be read back, so I " +
+            "cannot say it moved. Call web_read to see what is in view.");
         }
         return result.moved
           ? confirmed(result, `Scrolled to ${result.scrollAfter?.y ?? "?"}. Call web_read to see what is there now.`)
@@ -8354,7 +8538,7 @@ export function buildToolset({
 
         if (action === "save") {
           const definition = args.definition ?? {};
-          const saved = await saveCapability(basePath, definition);
+          const saved = await traced("capabilities.save", () => saveCapability(basePath, definition));
           if (!saved.ok) {
             return {
               capabilitySaved: false, problems: saved.problems,
@@ -8369,7 +8553,7 @@ export function buildToolset({
           // Read back from disk through the same loader a later run uses. A
           // capability that "saved" and cannot be loaded again is this project's
           // oldest failure shape, one layer up.
-          const readBack = await readCapability(basePath, saved.capability.id);
+          const readBack = await traced("capabilities.read", () => readCapability(basePath, saved.capability.id));
           return {
             capabilitySaved: Boolean(readBack),
             capability: saved.capability,
@@ -8505,9 +8689,16 @@ export function buildToolset({
           const restored = after?.available === true
             && Math.abs(Number(after.percent) - target.percent) <= 1
             && Boolean(after.muted) === Boolean(target.muted);
+          // AN ENDPOINT THAT CANNOT BE READ HAS NOT SAID THE REVERSAL FAILED.
+          // This returned REFUTED — "I could not put that back" — whenever the
+          // read-back was unavailable, so a reversal that had worked was
+          // reported as failed. Found by the extended fault matrix on 6 Dec 2026
+          // (reader-blind). Unconfirmed is not failed.
+          const unread = after?.available !== true;
           state.journal.close(entry.id, restored ? Reversal.REVERSED : Reversal.COULD_NOT);
           return {
             outcome: restored ? Reversal.REVERSED : Reversal.COULD_NOT,
+            unread,
             entry,
             percent: after?.percent ?? null,
             muted: after?.muted ?? null,
@@ -8516,9 +8707,9 @@ export function buildToolset({
                 ? `the endpoint reports ${after.percent}%${after.muted ? ", muted" : ""}, and it was ` +
                   `${target.percent}%${target.muted ? ", muted" : ""} before the change`
                 : "the audio endpoint could not be read back after the attempt",
-              method: "system.volume.inspect",
+              method: unread ? NOTHING_READ_IT_BACK : "system.volume.inspect",
               actedVia: "system.volume.set",
-              verdict: restored ? CONFIRMED : REFUTED
+              verdict: unread ? UNCONFIRMED : restored ? CONFIRMED : REFUTED
             })
           };
         }
@@ -8576,6 +8767,10 @@ export function buildToolset({
           // nothing about the world was established and it is UNCONFIRMED.
           // Rendering the first through unconfirmed() throws, which is the gate
           // in evidence.js doing its job — it caught this exact mistake here.
+          if (result.unread === true) {
+            return unconfirmed(result, `Sent the audio endpoint back (${result.entry.summary.split("→")[0].trim()}), ` +
+              "but it could not be read afterwards, so I cannot say it is back. Call volume with no arguments to check.");
+          }
           const sentence = `I could not put that back: ${result.entry.summary}.`;
           return verdictOf(result) === REFUTED ? refuted(result, sentence) : unconfirmed(result, sentence);
         }
@@ -8656,7 +8851,33 @@ export function buildToolset({
               // failure this journal exists to prevent.
               why: "the audio endpoint could not be read before the change, so there is no previous level to go back to"
             });
-        const set = await runCapability("system.volume.set", { percent, ...(args.mute == null ? {} : { mute: args.mute }) });
+        const setCall = await runCapability("system.volume.set", { percent, ...(args.mute == null ? {} : { mute: args.mute }) });
+        // THE LEVEL HAS TO COME FROM A SECOND CALL.
+        //
+        // The percent, mute flag and peak below used to be the SETTER'S OWN
+        // RETURN VALUE, under a receipt that named "audio.endpoint:get+meter" as
+        // its reader — a different label from the actor, so evidence() passed it,
+        // and no read ever followed the set. The call ledger in provenance.js
+        // caught it on 6 Dec 2026. The read is now a separate inspect call made
+        // after the set returns. It still goes through IAudioEndpointVolume, the
+        // interface that took the write, so it is a later call on the same
+        // component rather than a second witness — the receipt records that, and
+        // the paper says it.
+        const after = setCall?.applied === false
+          ? null
+          : await runCapability("system.volume.inspect", {}).catch(() => null);
+        const readBack = after?.available === true && Number.isFinite(after?.percent);
+        // Everything below judges the READING, never the setter's account of
+        // itself; `requestedPercent` is the only field kept from the set.
+        const set = !setCall || setCall.applied === false
+          ? setCall
+          : {
+              ...setCall,
+              ...(readBack
+                ? { percent: after.percent, muted: after.muted === true, peak: Number.isFinite(after.peak) ? after.peak : null }
+                : {}),
+              readBack
+            };
         // A FLAG IS NOT SILENCE. The level comes back from
         // GetMasterVolumeLevelScalar and the peak from IAudioMeterInformation —
         // a different interface on the same device, sampled over ~300ms, which
@@ -8678,9 +8899,9 @@ export function buildToolset({
         // the comment on this very block already says `applied` is the endpoint
         // reporting on itself. Both values are right here; nothing compared them.
         //
-        // UNCONFIRMED RATHER THAN REFUTED, DELIBERATELY. `requestedPercent` and
-        // `percent` come back from the SAME capability call, so a disagreement
-        // between them is a weaker signal than an independent read — and false
+        // UNCONFIRMED RATHER THAN REFUTED, DELIBERATELY. `percent` is now read by
+        // a later call, but through the same IAudioEndpointVolume that took the
+        // write, so a disagreement is a weaker signal than a second witness — and false
         // failure is this codebase's most expensive defect class, seven inverted
         // gates that threw away work which had succeeded. Two points of tolerance
         // because a real endpoint quantises the scalar and a device with coarse
@@ -8689,6 +8910,14 @@ export function buildToolset({
         const missedTheLevel = Number.isFinite(set?.requestedPercent)
           && Number.isFinite(set?.percent)
           && Math.abs(set.percent - set.requestedPercent) > SET_TOLERANCE;
+        // ASKED TO MUTE, READ BACK UNMUTED, AND SAID "Volume is 40%." Found by
+        // the extended fault matrix on 6 Dec 2026: the level was compared with
+        // the request and the mute flag never was, so a mute that did nothing
+        // was CONFIRMED by a sentence about the level. Same weight as a missed
+        // level, for the same reason: the read goes through the interface that
+        // took the write.
+        const missedTheMute = set?.readBack === true && args.mute != null
+          && Boolean(set.muted) !== (args.mute === true);
         const receipt = set?.applied === false
           ? evidence({
                 observed: `asked for ${set.requestedPercent}% and the endpoint reports ${set.percent ?? "an unreadable level"}`,
@@ -8696,6 +8925,13 @@ export function buildToolset({
                 actedVia: "audio.endpoint:set",
                 verdict: REFUTED
               })
+            : !readBack
+              ? evidence({
+                  observed: `the endpoint accepted ${set?.requestedPercent ?? percent}% and could not be read back afterwards`,
+                  method: NOTHING_READ_IT_BACK,
+                  actedVia: "audio.endpoint:set",
+                  verdict: UNCONFIRMED
+                })
             : contradicted
               ? evidence({
                   observed: `the endpoint reports muted and its meter reads peak ${set.peak.toFixed(3)} — ` +
@@ -8714,6 +8950,14 @@ export function buildToolset({
                     actedVia: "audio.endpoint:set",
                     verdict: UNCONFIRMED
                   })
+              : missedTheMute
+                ? evidence({
+                    observed: `asked to ${args.mute ? "mute" : "unmute"} and the endpoint reads ` +
+                      `${set.muted ? "muted" : "not muted"} at ${set.percent}%`,
+                    method: "audio.endpoint:get+meter",
+                    actedVia: "audio.endpoint:set",
+                    verdict: UNCONFIRMED
+                  })
                 : evidence({
                     observed: `the endpoint reports ${set.percent}%${set.muted ? " and its meter reads silence" : ""}`,
                     method: "audio.endpoint:get+meter",
@@ -8726,7 +8970,7 @@ export function buildToolset({
         // an action nobody could verify is the one most worth being able to
         // reverse.
         state.journal.settle(undoId, receipt);
-        return { ...set, evidence: receipt };
+        return { ...set, muteRequested: args.mute == null ? null : args.mute === true, evidence: receipt };
       },
       failed: (result) => result.available === false || result.applied === false,
       render: (result) => {
@@ -8747,6 +8991,10 @@ export function buildToolset({
         // honest thing is to hand it to the user rather than to average it away:
         // it means something is bypassing the endpoint — an app on a different
         // device, or exclusive-mode output.
+        if (result.readBack === false) {
+          return unconfirmed(result, `The endpoint accepted ${result.requestedPercent ?? "the new"}%, but it could ` +
+            "not be read back afterwards, so I cannot say the volume changed. Call volume with no arguments to read it.");
+        }
         const AUDIBLE = 0.0001;
         const level = `Volume is ${result.percent}%`;
         if (result.muted && Number.isFinite(result.peak) && result.peak > AUDIBLE) {
@@ -8755,6 +9003,12 @@ export function buildToolset({
             "usually means the app is playing to a different output device or holding the device in " +
             "exclusive mode.\nDo not tell the user it is silent. Say the system is muted but sound is " +
             "still coming out, and ask which device they are listening on.");
+        }
+        if (verdictOf(result) === UNCONFIRMED && result.muteRequested != null
+          && Boolean(result.muted) !== result.muteRequested) {
+          return unconfirmed(result, `Asked to ${result.muteRequested ? "mute" : "unmute"}, but the endpoint now ` +
+            `reads ${result.muted ? "muted" : "NOT muted"} at ${result.percent}%. The change was accepted and did ` +
+            "not take, so I cannot tell you it is " + (result.muteRequested ? "muted" : "unmuted") + ".");
         }
         // The level is not the one that was asked for. Say both numbers: "Volume
         // is 5%" is true and reads as success, and the user asked for 40%.
@@ -8856,12 +9110,12 @@ export function buildToolset({
       acts: true,
       execute: async (args) => {
         const written = args.forget === true
-          ? { ...(await forgetNote(basePath, args.fact)), forgot: true }
-          : await rememberNote(basePath, args.fact);
+          ? { ...(await traced("notes.write", () => forgetNote(basePath, args.fact))), forgot: true }
+          : await traced("notes.write", () => rememberNote(basePath, args.fact));
         // The notes FILE, read again. A memory that reports itself written and
         // is not there next session is the quietest failure in the product: the
         // only symptom is the agent knowing nothing, days later.
-        const stored = await readNotes(basePath).catch(() => null);
+        const stored = await traced("notes.read", () => readNotes(basePath)).catch(() => null);
         const notes = Array.isArray(stored) ? stored.map((note) => String(note?.text ?? note)) : null;
         const holds = (needle) => notes.some((note) => note.includes(needle));
         return {
@@ -9849,11 +10103,16 @@ export function buildToolset({
         }
         // A tool that has something to report while it runs takes this and uses
         // it; every other tool ignores the second argument entirely.
-        const result = await tool.execute(inputs, { onProgress, signal });
+        // The receipt is checked against the calls this execution made, and a
+        // CONFIRMED one whose reading was not a separate, later call is
+        // downgraded before anything renders it. See provenance.js.
+        const { value: executed, ledger } = await withLedger(() => tool.execute(inputs, { onProgress, signal }));
+        const result = enforceProvenance ? withProvenance(executed, ledger) : executed;
         const text = tool.render(result ?? {});
         // `ok` is whether the thing happened, not whether the code got to the
         // end. See isFailure.
-        return { ok: !isFailure(tool, result), text, raw: result, durationMs: Date.now() - startedAt };
+        const durationMs = Date.now() - startedAt;
+        return { ok: !isFailure(tool, result), text, raw: result, durationMs, timing: timingOf(ledger, durationMs) };
       } catch (error) {
         // A RENDER THAT CANNOT PROVE ITSELF IS A BUG IN THIS FILE, AND IT MUST
         // NOT LOOK LIKE ONE ON THE MACHINE.

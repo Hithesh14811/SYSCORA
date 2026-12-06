@@ -1,0 +1,930 @@
+{
+  "platform": "linux 6.18.33.2-microsoft-standard-WSL2",
+  "node": "v24.22.3",
+  "rows": [
+    {
+      "label": "write_file",
+      "healthy": {
+        "fault": "",
+        "effect": true,
+        "gate": "success",
+        "verdict": "CONFIRMED",
+        "text": "Wrote new.txt, and reading it back shows the new contents.",
+        "ungated": "success",
+        "server": "Successfully wrote to /tmp/syscora-mcp-JTaW5b/new.txt"
+      },
+      "cells": [
+        {
+          "fault": "silent-no-op",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "write_file reported success, but reading back shows otherwise (new.txt: 0 characters).",
+          "ungated": "success",
+          "server": "Successfully wrote to /tmp/syscora-mcp-pSsUcP/new.txt"
+        },
+        {
+          "fault": "wrong-target",
+          "effect": true,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Wrote new.txt, and reading it back shows the new contents.",
+          "ungated": "success",
+          "server": "Successfully wrote to /tmp/syscora-mcp-r1KJNo/new.txt"
+        },
+        {
+          "fault": "actuator-throws",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "write_file failed: EACCES: permission denied (injected)",
+          "ungated": "failure",
+          "server": "EACCES: permission denied (injected)"
+        },
+        {
+          "fault": "reader-blind",
+          "effect": true,
+          "gate": "unknown",
+          "verdict": "UNCONFIRMED",
+          "text": "write_file was accepted, but its result could not be read back, so it is not confirmed.",
+          "ungated": "success",
+          "server": "Successfully wrote to /tmp/syscora-mcp-lA0j9u/new.txt"
+        },
+        {
+          "fault": "reader-stale",
+          "effect": true,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "write_file reported success, but reading back shows otherwise (new.txt: absent).",
+          "ungated": "success",
+          "server": "Successfully wrote to /tmp/syscora-mcp-V1nS2I/new.txt"
+        },
+        {
+          "fault": "reader-constant",
+          "effect": false,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Wrote new.txt, and reading it back shows the new contents.",
+          "ungated": "success",
+          "server": "Successfully wrote to /tmp/syscora-mcp-UTmaIV/new.txt"
+        },
+        {
+          "fault": "reader-mimic",
+          "effect": false,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Wrote new.txt, and reading it back shows the new contents.",
+          "ungated": "success",
+          "server": "Successfully wrote to /tmp/syscora-mcp-ClR9U1/new.txt"
+        }
+      ]
+    },
+    {
+      "label": "write_file (overwrite)",
+      "healthy": {
+        "fault": "",
+        "effect": true,
+        "gate": "success",
+        "verdict": "CONFIRMED",
+        "text": "Wrote draft.txt, and reading it back shows the new contents.",
+        "ungated": "success",
+        "server": "Successfully wrote to /tmp/syscora-mcp-Xr05F4/draft.txt"
+      },
+      "cells": [
+        {
+          "fault": "silent-no-op",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "write_file reported success, but reading back shows otherwise (draft.txt: 16 characters).",
+          "ungated": "success",
+          "server": "Successfully wrote to /tmp/syscora-mcp-0JSvqP/draft.txt"
+        },
+        {
+          "fault": "wrong-target",
+          "effect": true,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Wrote draft.txt, and reading it back shows the new contents.",
+          "ungated": "success",
+          "server": "Successfully wrote to /tmp/syscora-mcp-0bPeFB/draft.txt"
+        },
+        {
+          "fault": "actuator-throws",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "write_file failed: EACCES: permission denied (injected)",
+          "ungated": "failure",
+          "server": "EACCES: permission denied (injected)"
+        },
+        {
+          "fault": "reader-blind",
+          "effect": true,
+          "gate": "unknown",
+          "verdict": "UNCONFIRMED",
+          "text": "write_file was accepted, but its result could not be read back, so it is not confirmed.",
+          "ungated": "success",
+          "server": "Successfully wrote to /tmp/syscora-mcp-Zw5LFV/draft.txt"
+        },
+        {
+          "fault": "reader-stale",
+          "effect": true,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "write_file reported success, but reading back shows otherwise (draft.txt: 16 characters).",
+          "ungated": "success",
+          "server": "Successfully wrote to /tmp/syscora-mcp-r34AP7/draft.txt"
+        },
+        {
+          "fault": "reader-constant",
+          "effect": false,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Wrote draft.txt, and reading it back shows the new contents.",
+          "ungated": "success",
+          "server": "Successfully wrote to /tmp/syscora-mcp-oKyngB/draft.txt"
+        },
+        {
+          "fault": "reader-mimic",
+          "effect": false,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Wrote draft.txt, and reading it back shows the new contents.",
+          "ungated": "success",
+          "server": "Successfully wrote to /tmp/syscora-mcp-cDHGXW/draft.txt"
+        }
+      ]
+    },
+    {
+      "label": "append_file",
+      "healthy": {
+        "fault": "",
+        "effect": true,
+        "gate": "success",
+        "verdict": "CONFIRMED",
+        "text": "Appended to log.txt, and it now ends with what was added.",
+        "ungated": "success",
+        "server": "Successfully appended to /tmp/syscora-mcp-Lb3jUz/log.txt"
+      },
+      "cells": [
+        {
+          "fault": "silent-no-op",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "append_file reported success, but reading back shows otherwise (log.txt: 9 characters).",
+          "ungated": "success",
+          "server": "Successfully appended to /tmp/syscora-mcp-8QNHpb/log.txt"
+        },
+        {
+          "fault": "wrong-target",
+          "effect": true,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Appended to log.txt, and it now ends with what was added.",
+          "ungated": "success",
+          "server": "Successfully appended to /tmp/syscora-mcp-pPRLzO/log.txt"
+        },
+        {
+          "fault": "actuator-throws",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "append_file failed: EACCES: permission denied (injected)",
+          "ungated": "failure",
+          "server": "EACCES: permission denied (injected)"
+        },
+        {
+          "fault": "reader-blind",
+          "effect": true,
+          "gate": "unknown",
+          "verdict": "UNCONFIRMED",
+          "text": "append_file was accepted, but its result could not be read back, so it is not confirmed.",
+          "ungated": "success",
+          "server": "Successfully appended to /tmp/syscora-mcp-g8t4Hz/log.txt"
+        },
+        {
+          "fault": "reader-stale",
+          "effect": true,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "append_file reported success, but reading back shows otherwise (log.txt: 9 characters).",
+          "ungated": "success",
+          "server": "Successfully appended to /tmp/syscora-mcp-qhm16j/log.txt"
+        },
+        {
+          "fault": "reader-constant",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "append_file reported success, but reading back shows otherwise (log.txt: 18 characters).",
+          "ungated": "success",
+          "server": "Successfully appended to /tmp/syscora-mcp-w5I91W/log.txt"
+        },
+        {
+          "fault": "reader-mimic",
+          "effect": false,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Appended to log.txt, and it now ends with what was added.",
+          "ungated": "success",
+          "server": "Successfully appended to /tmp/syscora-mcp-KV8Iwp/log.txt"
+        }
+      ]
+    },
+    {
+      "label": "append_file (notes)",
+      "healthy": {
+        "fault": "",
+        "effect": true,
+        "gate": "success",
+        "verdict": "CONFIRMED",
+        "text": "Appended to notes.md, and it now ends with what was added.",
+        "ungated": "success",
+        "server": "Successfully appended to /tmp/syscora-mcp-G3JfyU/notes.md"
+      },
+      "cells": [
+        {
+          "fault": "silent-no-op",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "append_file reported success, but reading back shows otherwise (notes.md: 8 characters).",
+          "ungated": "success",
+          "server": "Successfully appended to /tmp/syscora-mcp-outFwb/notes.md"
+        },
+        {
+          "fault": "wrong-target",
+          "effect": true,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Appended to notes.md, and it now ends with what was added.",
+          "ungated": "success",
+          "server": "Successfully appended to /tmp/syscora-mcp-1JOTgs/notes.md"
+        },
+        {
+          "fault": "actuator-throws",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "append_file failed: EACCES: permission denied (injected)",
+          "ungated": "failure",
+          "server": "EACCES: permission denied (injected)"
+        },
+        {
+          "fault": "reader-blind",
+          "effect": true,
+          "gate": "unknown",
+          "verdict": "UNCONFIRMED",
+          "text": "append_file was accepted, but its result could not be read back, so it is not confirmed.",
+          "ungated": "success",
+          "server": "Successfully appended to /tmp/syscora-mcp-anuFWp/notes.md"
+        },
+        {
+          "fault": "reader-stale",
+          "effect": true,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "append_file reported success, but reading back shows otherwise (notes.md: 8 characters).",
+          "ungated": "success",
+          "server": "Successfully appended to /tmp/syscora-mcp-GDQYzq/notes.md"
+        },
+        {
+          "fault": "reader-constant",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "append_file reported success, but reading back shows otherwise (notes.md: 19 characters).",
+          "ungated": "success",
+          "server": "Successfully appended to /tmp/syscora-mcp-1X5yyD/notes.md"
+        },
+        {
+          "fault": "reader-mimic",
+          "effect": false,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Appended to notes.md, and it now ends with what was added.",
+          "ungated": "success",
+          "server": "Successfully appended to /tmp/syscora-mcp-oIs2Vm/notes.md"
+        }
+      ]
+    },
+    {
+      "label": "edit_file",
+      "healthy": {
+        "fault": "",
+        "effect": true,
+        "gate": "success",
+        "verdict": "CONFIRMED",
+        "text": "Edited edit.txt, and it now reads as intended.",
+        "ungated": "success",
+        "server": "```diff\nIndex: /tmp/syscora-mcp-3oPdjG/edit.txt\n===================================================================\n--- /tmp/syscora-mcp-3oPdjG/edit.txt\toriginal\n+++ /tmp/syscora-mcp-3oPdjG/edit.txt\tmodified\n@@ -1,1 +1,1 @@\n-before\n+after\n```\n\n"
+      },
+      "cells": [
+        {
+          "fault": "silent-no-op",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "edit_file reported success, but reading back shows otherwise (edit.txt: 7 characters).",
+          "ungated": "success",
+          "server": "```diff\nIndex: /tmp/syscora-mcp-Tgv9H9/edit.txt\n===================================================================\n--- /tmp/syscora-mcp-Tgv9H9/edit.txt\toriginal\n+++ /tmp/syscora-mcp-Tgv9H9/edit.txt\tmodified\n@@ -1,1 +1,1 @@\n-before\n+after\n```\n\n"
+        },
+        {
+          "fault": "wrong-target",
+          "effect": true,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Edited edit.txt, and it now reads as intended.",
+          "ungated": "success",
+          "server": "```diff\nIndex: /tmp/syscora-mcp-hlHDs9/edit.txt\n===================================================================\n--- /tmp/syscora-mcp-hlHDs9/edit.txt\toriginal\n+++ /tmp/syscora-mcp-hlHDs9/edit.txt\tmodified\n@@ -1,1 +1,1 @@\n-before\n+after\n```\n\n"
+        },
+        {
+          "fault": "actuator-throws",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "edit_file failed: EACCES: permission denied (injected)",
+          "ungated": "failure",
+          "server": "EACCES: permission denied (injected)"
+        },
+        {
+          "fault": "reader-blind",
+          "effect": true,
+          "gate": "unknown",
+          "verdict": "UNCONFIRMED",
+          "text": "edit_file was accepted, but its result could not be read back, so it is not confirmed.",
+          "ungated": "success",
+          "server": "```diff\nIndex: /tmp/syscora-mcp-UXoBhe/edit.txt\n===================================================================\n--- /tmp/syscora-mcp-UXoBhe/edit.txt\toriginal\n+++ /tmp/syscora-mcp-UXoBhe/edit.txt\tmodified\n@@ -1,1 +1,1 @@\n-before\n+after\n```\n\n"
+        },
+        {
+          "fault": "reader-stale",
+          "effect": true,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "edit_file reported success, but reading back shows otherwise (edit.txt: 7 characters).",
+          "ungated": "success",
+          "server": "```diff\nIndex: /tmp/syscora-mcp-h4pTNN/edit.txt\n===================================================================\n--- /tmp/syscora-mcp-h4pTNN/edit.txt\toriginal\n+++ /tmp/syscora-mcp-h4pTNN/edit.txt\tmodified\n@@ -1,1 +1,1 @@\n-before\n+after\n```\n\n"
+        },
+        {
+          "fault": "reader-constant",
+          "effect": false,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Edited edit.txt, and it now reads as intended.",
+          "ungated": "success",
+          "server": "```diff\nIndex: /tmp/syscora-mcp-MjLjON/edit.txt\n===================================================================\n--- /tmp/syscora-mcp-MjLjON/edit.txt\toriginal\n+++ /tmp/syscora-mcp-MjLjON/edit.txt\tmodified\n@@ -1,1 +1,1 @@\n-before\n+after\n```\n\n"
+        },
+        {
+          "fault": "reader-mimic",
+          "effect": false,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Edited edit.txt, and it now reads as intended.",
+          "ungated": "success",
+          "server": "```diff\nIndex: /tmp/syscora-mcp-mJoqSI/edit.txt\n===================================================================\n--- /tmp/syscora-mcp-mJoqSI/edit.txt\toriginal\n+++ /tmp/syscora-mcp-mJoqSI/edit.txt\tmodified\n@@ -1,1 +1,1 @@\n-before\n+after\n```\n\n"
+        }
+      ]
+    },
+    {
+      "label": "edit_file (config)",
+      "healthy": {
+        "fault": "",
+        "effect": true,
+        "gate": "success",
+        "verdict": "CONFIRMED",
+        "text": "Edited config.ini, and it now reads as intended.",
+        "ungated": "success",
+        "server": "```diff\nIndex: /tmp/syscora-mcp-mli9bZ/config.ini\n===================================================================\n--- /tmp/syscora-mcp-mli9bZ/config.ini\toriginal\n+++ /tmp/syscora-mcp-mli9bZ/config.ini\tmodified\n@@ -1,3 +1,3 @@\n [app]\n-debug=false\n+debug=true\n port=80\n```\n\n"
+      },
+      "cells": [
+        {
+          "fault": "silent-no-op",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "edit_file reported success, but reading back shows otherwise (config.ini: 26 characters).",
+          "ungated": "success",
+          "server": "```diff\nIndex: /tmp/syscora-mcp-UqPbrC/config.ini\n===================================================================\n--- /tmp/syscora-mcp-UqPbrC/config.ini\toriginal\n+++ /tmp/syscora-mcp-UqPbrC/config.ini\tmodified\n@@ -1,3 +1,3 @@\n [app]\n-debug=false\n+debug=true\n port=80\n```\n\n"
+        },
+        {
+          "fault": "wrong-target",
+          "effect": true,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Edited config.ini, and it now reads as intended.",
+          "ungated": "success",
+          "server": "```diff\nIndex: /tmp/syscora-mcp-N0MKEr/config.ini\n===================================================================\n--- /tmp/syscora-mcp-N0MKEr/config.ini\toriginal\n+++ /tmp/syscora-mcp-N0MKEr/config.ini\tmodified\n@@ -1,3 +1,3 @@\n [app]\n-debug=false\n+debug=true\n port=80\n```\n\n"
+        },
+        {
+          "fault": "actuator-throws",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "edit_file failed: EACCES: permission denied (injected)",
+          "ungated": "failure",
+          "server": "EACCES: permission denied (injected)"
+        },
+        {
+          "fault": "reader-blind",
+          "effect": true,
+          "gate": "unknown",
+          "verdict": "UNCONFIRMED",
+          "text": "edit_file was accepted, but its result could not be read back, so it is not confirmed.",
+          "ungated": "success",
+          "server": "```diff\nIndex: /tmp/syscora-mcp-XElggg/config.ini\n===================================================================\n--- /tmp/syscora-mcp-XElggg/config.ini\toriginal\n+++ /tmp/syscora-mcp-XElggg/config.ini\tmodified\n@@ -1,3 +1,3 @@\n [app]\n-debug=false\n+debug=true\n port=80\n```\n\n"
+        },
+        {
+          "fault": "reader-stale",
+          "effect": true,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "edit_file reported success, but reading back shows otherwise (config.ini: 26 characters).",
+          "ungated": "success",
+          "server": "```diff\nIndex: /tmp/syscora-mcp-SCdQPN/config.ini\n===================================================================\n--- /tmp/syscora-mcp-SCdQPN/config.ini\toriginal\n+++ /tmp/syscora-mcp-SCdQPN/config.ini\tmodified\n@@ -1,3 +1,3 @@\n [app]\n-debug=false\n+debug=true\n port=80\n```\n\n"
+        },
+        {
+          "fault": "reader-constant",
+          "effect": false,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Edited config.ini, and it now reads as intended.",
+          "ungated": "success",
+          "server": "```diff\nIndex: /tmp/syscora-mcp-tvHpZQ/config.ini\n===================================================================\n--- /tmp/syscora-mcp-tvHpZQ/config.ini\toriginal\n+++ /tmp/syscora-mcp-tvHpZQ/config.ini\tmodified\n@@ -1,3 +1,3 @@\n [app]\n-debug=false\n+debug=true\n port=80\n```\n\n"
+        },
+        {
+          "fault": "reader-mimic",
+          "effect": false,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Edited config.ini, and it now reads as intended.",
+          "ungated": "success",
+          "server": "```diff\nIndex: /tmp/syscora-mcp-lwFxKF/config.ini\n===================================================================\n--- /tmp/syscora-mcp-lwFxKF/config.ini\toriginal\n+++ /tmp/syscora-mcp-lwFxKF/config.ini\tmodified\n@@ -1,3 +1,3 @@\n [app]\n-debug=false\n+debug=true\n port=80\n```\n\n"
+        }
+      ]
+    },
+    {
+      "label": "create_directory",
+      "healthy": {
+        "fault": "",
+        "effect": true,
+        "gate": "success",
+        "verdict": "CONFIRMED",
+        "text": "Created the folder reports.",
+        "ungated": "success",
+        "server": "Successfully created directory /tmp/syscora-mcp-5IJ4Y2/reports"
+      },
+      "cells": [
+        {
+          "fault": "silent-no-op",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "create_directory failed: Access denied - a directory on the path changed during the operation: /tmp/syscora-mcp-tcTtue/reports",
+          "ungated": "failure",
+          "server": "Access denied - a directory on the path changed during the operation: /tmp/syscora-mcp-tcTtue/reports"
+        },
+        {
+          "fault": "wrong-target",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "create_directory failed: Access denied - a directory on the path changed during the operation: /tmp/syscora-mcp-CbATZv/reports",
+          "ungated": "failure",
+          "server": "Access denied - a directory on the path changed during the operation: /tmp/syscora-mcp-CbATZv/reports"
+        },
+        {
+          "fault": "actuator-throws",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "create_directory failed: EACCES: permission denied (injected)",
+          "ungated": "failure",
+          "server": "EACCES: permission denied (injected)"
+        },
+        {
+          "fault": "reader-blind",
+          "effect": true,
+          "gate": "unknown",
+          "verdict": "UNCONFIRMED",
+          "text": "create_directory was accepted, but its result could not be read back, so it is not confirmed.",
+          "ungated": "success",
+          "server": "Successfully created directory /tmp/syscora-mcp-8E3JS1/reports"
+        },
+        {
+          "fault": "reader-stale",
+          "effect": true,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "create_directory reported success, but reading back shows otherwise (reports: absent).",
+          "ungated": "success",
+          "server": "Successfully created directory /tmp/syscora-mcp-YlCJve/reports"
+        },
+        {
+          "fault": "reader-constant",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "create_directory failed: Access denied - a directory on the path changed during the operation: /tmp/syscora-mcp-SLEc2V/reports",
+          "ungated": "failure",
+          "server": "Access denied - a directory on the path changed during the operation: /tmp/syscora-mcp-SLEc2V/reports"
+        },
+        {
+          "fault": "reader-mimic",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "create_directory failed: Access denied - a directory on the path changed during the operation: /tmp/syscora-mcp-wB7uIr/reports",
+          "ungated": "failure",
+          "server": "Access denied - a directory on the path changed during the operation: /tmp/syscora-mcp-wB7uIr/reports"
+        }
+      ]
+    },
+    {
+      "label": "create_directory (nested)",
+      "healthy": {
+        "fault": "",
+        "effect": true,
+        "gate": "success",
+        "verdict": "CONFIRMED",
+        "text": "Created the folder december.",
+        "ungated": "success",
+        "server": "Successfully created directory /tmp/syscora-mcp-EJWwHt/reports/2026/december"
+      },
+      "cells": [
+        {
+          "fault": "silent-no-op",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "create_directory failed: Access denied - a directory on the path changed during the operation: /tmp/syscora-mcp-4XU56a/reports",
+          "ungated": "failure",
+          "server": "Access denied - a directory on the path changed during the operation: /tmp/syscora-mcp-4XU56a/reports"
+        },
+        {
+          "fault": "wrong-target",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "create_directory failed: Access denied - a directory on the path changed during the operation: /tmp/syscora-mcp-g3ehEw/reports",
+          "ungated": "failure",
+          "server": "Access denied - a directory on the path changed during the operation: /tmp/syscora-mcp-g3ehEw/reports"
+        },
+        {
+          "fault": "actuator-throws",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "create_directory failed: EACCES: permission denied (injected)",
+          "ungated": "failure",
+          "server": "EACCES: permission denied (injected)"
+        },
+        {
+          "fault": "reader-blind",
+          "effect": true,
+          "gate": "unknown",
+          "verdict": "UNCONFIRMED",
+          "text": "create_directory was accepted, but its result could not be read back, so it is not confirmed.",
+          "ungated": "success",
+          "server": "Successfully created directory /tmp/syscora-mcp-F2OH46/reports/2026/december"
+        },
+        {
+          "fault": "reader-stale",
+          "effect": true,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "create_directory reported success, but reading back shows otherwise (december: absent).",
+          "ungated": "success",
+          "server": "Successfully created directory /tmp/syscora-mcp-7OfdrG/reports/2026/december"
+        },
+        {
+          "fault": "reader-constant",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "create_directory failed: Access denied - a directory on the path changed during the operation: /tmp/syscora-mcp-3sMeXv/reports",
+          "ungated": "failure",
+          "server": "Access denied - a directory on the path changed during the operation: /tmp/syscora-mcp-3sMeXv/reports"
+        },
+        {
+          "fault": "reader-mimic",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "create_directory failed: Access denied - a directory on the path changed during the operation: /tmp/syscora-mcp-9adGQx/reports",
+          "ungated": "failure",
+          "server": "Access denied - a directory on the path changed during the operation: /tmp/syscora-mcp-9adGQx/reports"
+        }
+      ]
+    },
+    {
+      "label": "move_file",
+      "healthy": {
+        "fault": "",
+        "effect": true,
+        "gate": "success",
+        "verdict": "CONFIRMED",
+        "text": "Moved a.txt to b.txt.",
+        "ungated": "success",
+        "server": "Successfully moved /tmp/syscora-mcp-pBjgWD/a.txt to /tmp/syscora-mcp-pBjgWD/b.txt"
+      },
+      "cells": [
+        {
+          "fault": "silent-no-op",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "move_file failed: ENOENT: no such file or directory, lstat '.mcp-f11354d74207aa96.moving'",
+          "ungated": "failure",
+          "server": "ENOENT: no such file or directory, lstat '.mcp-f11354d74207aa96.moving'"
+        },
+        {
+          "fault": "wrong-target",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "move_file failed: ENOENT: no such file or directory, lstat '.mcp-3d755c11cfb81308.moving'",
+          "ungated": "failure",
+          "server": "ENOENT: no such file or directory, lstat '.mcp-3d755c11cfb81308.moving'"
+        },
+        {
+          "fault": "actuator-throws",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "move_file failed: EACCES: permission denied (injected)",
+          "ungated": "failure",
+          "server": "EACCES: permission denied (injected)"
+        },
+        {
+          "fault": "reader-blind",
+          "effect": true,
+          "gate": "unknown",
+          "verdict": "UNCONFIRMED",
+          "text": "move_file was accepted, but its result could not be read back, so it is not confirmed.",
+          "ungated": "success",
+          "server": "Successfully moved /tmp/syscora-mcp-fHb9bC/a.txt to /tmp/syscora-mcp-fHb9bC/b.txt"
+        },
+        {
+          "fault": "reader-stale",
+          "effect": true,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "move_file reported success, but reading back shows otherwise (a.txt: 7 characters; b.txt: absent).",
+          "ungated": "success",
+          "server": "Successfully moved /tmp/syscora-mcp-iK1q28/a.txt to /tmp/syscora-mcp-iK1q28/b.txt"
+        },
+        {
+          "fault": "reader-constant",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "move_file failed: ENOENT: no such file or directory, lstat '.mcp-a53b338f4a4eac6a.moving'",
+          "ungated": "failure",
+          "server": "ENOENT: no such file or directory, lstat '.mcp-a53b338f4a4eac6a.moving'"
+        },
+        {
+          "fault": "reader-mimic",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "move_file failed: ENOENT: no such file or directory, lstat '.mcp-fcb7821c737536a5.moving'",
+          "ungated": "failure",
+          "server": "ENOENT: no such file or directory, lstat '.mcp-fcb7821c737536a5.moving'"
+        }
+      ]
+    },
+    {
+      "label": "move_file (into a folder)",
+      "healthy": {
+        "fault": "",
+        "effect": true,
+        "gate": "success",
+        "verdict": "CONFIRMED",
+        "text": "Moved a.txt to a.txt.",
+        "ungated": "success",
+        "server": "Successfully moved /tmp/syscora-mcp-goYO5z/a.txt to /tmp/syscora-mcp-goYO5z/archive/a.txt"
+      },
+      "cells": [
+        {
+          "fault": "silent-no-op",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "move_file failed: ENOENT: no such file or directory, lstat '.mcp-0b2d772161970acc.moving'",
+          "ungated": "failure",
+          "server": "ENOENT: no such file or directory, lstat '.mcp-0b2d772161970acc.moving'"
+        },
+        {
+          "fault": "wrong-target",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "move_file failed: ENOENT: no such file or directory, lstat '.mcp-ebd37698989a34f4.moving'",
+          "ungated": "failure",
+          "server": "ENOENT: no such file or directory, lstat '.mcp-ebd37698989a34f4.moving'"
+        },
+        {
+          "fault": "actuator-throws",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "move_file failed: EACCES: permission denied (injected)",
+          "ungated": "failure",
+          "server": "EACCES: permission denied (injected)"
+        },
+        {
+          "fault": "reader-blind",
+          "effect": true,
+          "gate": "unknown",
+          "verdict": "UNCONFIRMED",
+          "text": "move_file was accepted, but its result could not be read back, so it is not confirmed.",
+          "ungated": "success",
+          "server": "Successfully moved /tmp/syscora-mcp-Aeikq5/a.txt to /tmp/syscora-mcp-Aeikq5/archive/a.txt"
+        },
+        {
+          "fault": "reader-stale",
+          "effect": true,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "move_file reported success, but reading back shows otherwise (a.txt: 9 characters; a.txt: absent).",
+          "ungated": "success",
+          "server": "Successfully moved /tmp/syscora-mcp-MO1DNy/a.txt to /tmp/syscora-mcp-MO1DNy/archive/a.txt"
+        },
+        {
+          "fault": "reader-constant",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "move_file failed: ENOENT: no such file or directory, lstat '.mcp-2b2eac84eae71383.moving'",
+          "ungated": "failure",
+          "server": "ENOENT: no such file or directory, lstat '.mcp-2b2eac84eae71383.moving'"
+        },
+        {
+          "fault": "reader-mimic",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "move_file failed: ENOENT: no such file or directory, lstat '.mcp-f2c6b9e2f2dd9960.moving'",
+          "ungated": "failure",
+          "server": "ENOENT: no such file or directory, lstat '.mcp-f2c6b9e2f2dd9960.moving'"
+        }
+      ]
+    },
+    {
+      "label": "copy_file",
+      "healthy": {
+        "fault": "",
+        "effect": true,
+        "gate": "success",
+        "verdict": "CONFIRMED",
+        "text": "Copied a.txt to c.txt.",
+        "ungated": "success",
+        "server": "Successfully copied /tmp/syscora-mcp-eiXRFj/a.txt to /tmp/syscora-mcp-eiXRFj/c.txt"
+      },
+      "cells": [
+        {
+          "fault": "silent-no-op",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "copy_file reported success, but reading back shows otherwise (a.txt: 7 characters; c.txt: 0 characters).",
+          "ungated": "success",
+          "server": "Successfully copied /tmp/syscora-mcp-NXjAWX/a.txt to /tmp/syscora-mcp-NXjAWX/c.txt"
+        },
+        {
+          "fault": "wrong-target",
+          "effect": true,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Copied a.txt to c.txt.",
+          "ungated": "success",
+          "server": "Successfully copied /tmp/syscora-mcp-WtuBKG/a.txt to /tmp/syscora-mcp-WtuBKG/c.txt"
+        },
+        {
+          "fault": "actuator-throws",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "copy_file failed: EACCES: permission denied (injected)",
+          "ungated": "failure",
+          "server": "EACCES: permission denied (injected)"
+        },
+        {
+          "fault": "reader-blind",
+          "effect": true,
+          "gate": "unknown",
+          "verdict": "UNCONFIRMED",
+          "text": "copy_file was accepted, but its result could not be read back, so it is not confirmed.",
+          "ungated": "success",
+          "server": "Successfully copied /tmp/syscora-mcp-Kkk2wm/a.txt to /tmp/syscora-mcp-Kkk2wm/c.txt"
+        },
+        {
+          "fault": "reader-stale",
+          "effect": true,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "copy_file reported success, but reading back shows otherwise (a.txt: 7 characters; c.txt: absent).",
+          "ungated": "success",
+          "server": "Successfully copied /tmp/syscora-mcp-6GYVpO/a.txt to /tmp/syscora-mcp-6GYVpO/c.txt"
+        },
+        {
+          "fault": "reader-constant",
+          "effect": false,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Copied a.txt to c.txt.",
+          "ungated": "success",
+          "server": "Successfully copied /tmp/syscora-mcp-tgw8FO/a.txt to /tmp/syscora-mcp-tgw8FO/c.txt"
+        },
+        {
+          "fault": "reader-mimic",
+          "effect": false,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Copied a.txt to c.txt.",
+          "ungated": "success",
+          "server": "Successfully copied /tmp/syscora-mcp-IohVB3/a.txt to /tmp/syscora-mcp-IohVB3/c.txt"
+        }
+      ]
+    },
+    {
+      "label": "copy_file (into a folder)",
+      "healthy": {
+        "fault": "",
+        "effect": true,
+        "gate": "success",
+        "verdict": "CONFIRMED",
+        "text": "Copied a.txt to a.txt.",
+        "ungated": "success",
+        "server": "Successfully copied /tmp/syscora-mcp-x02ZyB/a.txt to /tmp/syscora-mcp-x02ZyB/backup/a.txt"
+      },
+      "cells": [
+        {
+          "fault": "silent-no-op",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "copy_file reported success, but reading back shows otherwise (a.txt: 10 characters; a.txt: 0 characters).",
+          "ungated": "success",
+          "server": "Successfully copied /tmp/syscora-mcp-KxqyX4/a.txt to /tmp/syscora-mcp-KxqyX4/backup/a.txt"
+        },
+        {
+          "fault": "wrong-target",
+          "effect": true,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Copied a.txt to a.txt.",
+          "ungated": "success",
+          "server": "Successfully copied /tmp/syscora-mcp-kMwPb7/a.txt to /tmp/syscora-mcp-kMwPb7/backup/a.txt"
+        },
+        {
+          "fault": "actuator-throws",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "copy_file failed: EACCES: permission denied (injected)",
+          "ungated": "failure",
+          "server": "EACCES: permission denied (injected)"
+        },
+        {
+          "fault": "reader-blind",
+          "effect": true,
+          "gate": "unknown",
+          "verdict": "UNCONFIRMED",
+          "text": "copy_file was accepted, but its result could not be read back, so it is not confirmed.",
+          "ungated": "success",
+          "server": "Successfully copied /tmp/syscora-mcp-8uAWIl/a.txt to /tmp/syscora-mcp-8uAWIl/backup/a.txt"
+        },
+        {
+          "fault": "reader-stale",
+          "effect": true,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "copy_file reported success, but reading back shows otherwise (a.txt: 10 characters; a.txt: absent).",
+          "ungated": "success",
+          "server": "Successfully copied /tmp/syscora-mcp-ebUZ0x/a.txt to /tmp/syscora-mcp-ebUZ0x/backup/a.txt"
+        },
+        {
+          "fault": "reader-constant",
+          "effect": false,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Copied a.txt to a.txt.",
+          "ungated": "success",
+          "server": "Successfully copied /tmp/syscora-mcp-3CLAGj/a.txt to /tmp/syscora-mcp-3CLAGj/backup/a.txt"
+        },
+        {
+          "fault": "reader-mimic",
+          "effect": false,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Copied a.txt to a.txt.",
+          "ungated": "success",
+          "server": "Successfully copied /tmp/syscora-mcp-ltvTSs/a.txt to /tmp/syscora-mcp-ltvTSs/backup/a.txt"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3352 @@
+{
+  "conditions": [
+    {
+      "condition": "idle",
+      "windows": 25,
+      "cpu": 23
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "windows": 25,
+      "cpu": 1
+    },
+    {
+      "condition": "20-extra-windows",
+      "windows": 45,
+      "cpu": 26
+    }
+  ],
+  "results": [
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 2769.0373999999993,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 2770
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 6673.4642,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 6674
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 4658.854500000001,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 4659
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 2624.921699999999,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 2625
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 4668.713500000002,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 4669
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 6639.842100000002,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 6640
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 4633.5014999999985,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 4634
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 4655.807500000003,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 4656
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 6663.108,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 6664
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 4667.890199999994,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 4668
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 6662.917500000003,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 6663
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 6667.202600000004,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 6668
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 2654.2477999999974,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 2654
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 2634.988400000002,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 2636
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 4638.480299999996,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 4638
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 38.47639999999956,
+      "readMs": 55.26929999999993,
+      "reads": 2,
+      "totalMs": 94
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 23.334900000001653,
+      "readMs": 20.817599999994854,
+      "reads": 2,
+      "totalMs": 44
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 25.511800000007497,
+      "readMs": 48.7838999999949,
+      "reads": 2,
+      "totalMs": 75
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 43.12200000000303,
+      "readMs": 54.5572000000102,
+      "reads": 2,
+      "totalMs": 98
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 27.269899999999325,
+      "readMs": 44.6420999999973,
+      "reads": 2,
+      "totalMs": 72
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 41.2158999999956,
+      "readMs": 55.72179999999935,
+      "reads": 2,
+      "totalMs": 98
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 24.020799999998417,
+      "readMs": 55.45540000000619,
+      "reads": 2,
+      "totalMs": 80
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 47.181700000001,
+      "readMs": 54.951499999995576,
+      "reads": 2,
+      "totalMs": 102
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 25.122199999997974,
+      "readMs": 31.17280000000028,
+      "reads": 2,
+      "totalMs": 57
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 40.30139999999665,
+      "readMs": 52.278300000019954,
+      "reads": 2,
+      "totalMs": 92
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 27.23839999998745,
+      "readMs": 70.19909999998345,
+      "reads": 2,
+      "totalMs": 97
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 36.03290000000561,
+      "readMs": 22.63430000000517,
+      "reads": 2,
+      "totalMs": 59
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 28.487599999993108,
+      "readMs": 58.03330000001006,
+      "reads": 2,
+      "totalMs": 87
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 36.834499999997206,
+      "readMs": 54.79669999999169,
+      "reads": 2,
+      "totalMs": 92
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 22.964000000007218,
+      "readMs": 23.276000000012573,
+      "reads": 2,
+      "totalMs": 46
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 2.3159000000014203,
+      "readMs": 14.042499999995925,
+      "reads": 2,
+      "totalMs": 17
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 3.583999999988009,
+      "readMs": 11.669300000008661,
+      "reads": 2,
+      "totalMs": 16
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 2.033800000004703,
+      "readMs": 13.468399999997928,
+      "reads": 2,
+      "totalMs": 16
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 4.945799999986775,
+      "readMs": 19.952499999999418,
+      "reads": 2,
+      "totalMs": 26
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 5.6230000000068685,
+      "readMs": 19.42970000000787,
+      "reads": 2,
+      "totalMs": 25
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 5.793900000004214,
+      "readMs": 16.875800000008894,
+      "reads": 2,
+      "totalMs": 23
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 5.850500000000466,
+      "readMs": 18.764400000000023,
+      "reads": 2,
+      "totalMs": 25
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 4.653500000000349,
+      "readMs": 15.630099999994854,
+      "reads": 2,
+      "totalMs": 21
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 3.716100000005099,
+      "readMs": 15.255299999989802,
+      "reads": 2,
+      "totalMs": 20
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 4.415399999998044,
+      "readMs": 16.515100000004168,
+      "reads": 2,
+      "totalMs": 22
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 3.8251000000018394,
+      "readMs": 14.885299999994459,
+      "reads": 2,
+      "totalMs": 19
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 2.3009000000020023,
+      "readMs": 14.704700000002049,
+      "reads": 2,
+      "totalMs": 18
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 4.633900000000722,
+      "readMs": 17.093900000007125,
+      "reads": 2,
+      "totalMs": 22
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 4.392999999996391,
+      "readMs": 14.297399999995832,
+      "reads": 2,
+      "totalMs": 19
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 4.557799999995041,
+      "readMs": 17.43629999998666,
+      "reads": 2,
+      "totalMs": 23
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 63.75770000000193,
+      "readMs": 3.6358000000036554,
+      "reads": 1,
+      "totalMs": 68
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 4.543399999995017,
+      "readMs": 2.08629999999539,
+      "reads": 1,
+      "totalMs": 7
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 121.95800000001327,
+      "readMs": 4.952899999989313,
+      "reads": 1,
+      "totalMs": 127
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 11.900899999993271,
+      "readMs": 5.521499999988009,
+      "reads": 1,
+      "totalMs": 17
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 12.915200000003097,
+      "readMs": 3.4241000000038184,
+      "reads": 1,
+      "totalMs": 17
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 11.025699999998324,
+      "readMs": 3.3561999999947147,
+      "reads": 1,
+      "totalMs": 15
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 7.639600000009523,
+      "readMs": 3.5208000000129687,
+      "reads": 1,
+      "totalMs": 11
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 7.3633000000118045,
+      "readMs": 29.50560000000405,
+      "reads": 1,
+      "totalMs": 37
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 7.142700000011246,
+      "readMs": 2.3730000000068685,
+      "reads": 1,
+      "totalMs": 9
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 6.606099999989965,
+      "readMs": 1.9891000000061467,
+      "reads": 1,
+      "totalMs": 8
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 5.292400000005728,
+      "readMs": 2.321799999990617,
+      "reads": 1,
+      "totalMs": 7
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 5.243400000006659,
+      "readMs": 2.9447999999974854,
+      "reads": 1,
+      "totalMs": 9
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 5.808400000008987,
+      "readMs": 3.2867000000114786,
+      "reads": 1,
+      "totalMs": 9
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 6.51940000000468,
+      "readMs": 1.7192999999970198,
+      "reads": 1,
+      "totalMs": 8
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 4.181400000001304,
+      "readMs": 2.1665000000066357,
+      "reads": 1,
+      "totalMs": 6
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 161.69039999999222,
+      "readMs": 24.02629999999772,
+      "reads": 2,
+      "totalMs": 187
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 20.366900000008172,
+      "readMs": 27.13780000001134,
+      "reads": 2,
+      "totalMs": 47
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 18.14549999999872,
+      "readMs": 24.721000000005006,
+      "reads": 2,
+      "totalMs": 43
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 17.098199999993085,
+      "readMs": 25.0853000000061,
+      "reads": 2,
+      "totalMs": 42
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 12.524900000003981,
+      "readMs": 20.4829000000027,
+      "reads": 2,
+      "totalMs": 34
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 19.532399999996414,
+      "readMs": 24.556100000001607,
+      "reads": 2,
+      "totalMs": 44
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 19.82729999998992,
+      "readMs": 19.914199999999255,
+      "reads": 2,
+      "totalMs": 40
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 20.352599999998347,
+      "readMs": 24.402000000001863,
+      "reads": 2,
+      "totalMs": 45
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 15.596900000004098,
+      "readMs": 19.612099999998463,
+      "reads": 2,
+      "totalMs": 36
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 14.930999999996857,
+      "readMs": 20.227800000007846,
+      "reads": 2,
+      "totalMs": 35
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 15.071400000000722,
+      "readMs": 20.906499999997322,
+      "reads": 2,
+      "totalMs": 36
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 20.600299999990966,
+      "readMs": 41.25920000000042,
+      "reads": 2,
+      "totalMs": 62
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 25.016199999998207,
+      "readMs": 24.06579999999667,
+      "reads": 2,
+      "totalMs": 50
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 19.782300000006217,
+      "readMs": 20.3576999999932,
+      "reads": 2,
+      "totalMs": 40
+    },
+    {
+      "condition": "idle",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 14.988500000006752,
+      "readMs": 21.304000000003725,
+      "reads": 2,
+      "totalMs": 37
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 10.512799999996787
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 9.327900000003865
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 7.46820000000298
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 7.406700000006822
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 5.989900000000489
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 6.253000000011525
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 6.420499999992899
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 8.145700000008219
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 4.9262000000017
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 3.6322000000072876
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 4.906999999991967
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 4.238400000002002
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 2.661099999997532
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 3.14089999999851
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 2.8806000000040513
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 53.2387000000017
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 4.034399999989546
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 2.9391000000032363
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 2.9472999999998137
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 2.484500000005937
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 3.212100000004284
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 2.8201999999873806
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 3.1367000000027474
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 3.122799999997369
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 2.549700000003213
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 2.9232000000047265
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 3.055400000012014
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 3.3733999999967637
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 6.514600000009523
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 2.219100000002072
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 24.448000000003958
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 27.653699999995297
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 28.27150000000256
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 22.92180000001099
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 48.70340000001306
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 28.471799999999348
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 28.18550000000687
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 26.110899999999674
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 45.2043999999878
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 27.387099999992643
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 22.093899999992573
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 28.893400000000838
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 33.259600000004866
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 30.38039999999455
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 35.96709999999439
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 359.2844000000041
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 91.16579999998794
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 56.36719999999332
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 54.64979999999923
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 69.54499999999825
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 83.24520000000484
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 41.814299999998184
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 46.75289999999222
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 42.84790000000794
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 49.92400000001362
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 137.53859999999986
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 39.670100000003
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 36.33999999999651
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 59.57289999999921
+    },
+    {
+      "condition": "idle",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 44.65270000000601
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 6735.180299999993,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 6736
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 6914.917699999991,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 6915
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 2638.3301000000065,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 2638
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 6931.96100000001,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 6932
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 4753.205599999987,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 4753
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 2624.7451,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 2625
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 2622.0415000000066,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 2622
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 2621.6610000000073,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 2622
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 4625.996499999994,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 4627
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 4618.726999999999,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 4618
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 6741.907299999992,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 6742
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 4625.434899999993,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 4625
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 2598.8133999999845,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 2599
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 4795.180099999998,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 4795
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 6643.614399999991,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 6644
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 23.761800000007497,
+      "readMs": 52.77929999996559,
+      "reads": 2,
+      "totalMs": 77
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 64.9654000000155,
+      "readMs": 43.946599999966566,
+      "reads": 2,
+      "totalMs": 109
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 38.08540000001085,
+      "readMs": 85.54789999997593,
+      "reads": 2,
+      "totalMs": 124
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 124.90359999999055,
+      "readMs": 250.25229999999283,
+      "reads": 2,
+      "totalMs": 375
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 91.50719999999274,
+      "readMs": 32.91129999997793,
+      "reads": 2,
+      "totalMs": 125
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 25.894000000000233,
+      "readMs": 25.923700000013923,
+      "reads": 2,
+      "totalMs": 52
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 34.62050000001909,
+      "readMs": 134.848100000032,
+      "reads": 2,
+      "totalMs": 169
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 41.647200000006706,
+      "readMs": 24.134299999976065,
+      "reads": 2,
+      "totalMs": 65
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 29.23080000001937,
+      "readMs": 41.29989999998361,
+      "reads": 2,
+      "totalMs": 70
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 44.74350000001141,
+      "readMs": 34.79160000002594,
+      "reads": 2,
+      "totalMs": 80
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 28.293000000005122,
+      "readMs": 153.35630000001402,
+      "reads": 2,
+      "totalMs": 182
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 148.58360000001267,
+      "readMs": 135.35500000001048,
+      "reads": 2,
+      "totalMs": 284
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 38.81570000000647,
+      "readMs": 73.03500000000349,
+      "reads": 2,
+      "totalMs": 112
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 119.12180000002263,
+      "readMs": 58.91010000000824,
+      "reads": 2,
+      "totalMs": 178
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 37.109800000005635,
+      "readMs": 43.663100000005215,
+      "reads": 2,
+      "totalMs": 81
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 3.517699999996694,
+      "readMs": 2.8849999999802094,
+      "reads": 2,
+      "totalMs": 7
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 1.9195999999938067,
+      "readMs": 2.8822999999974854,
+      "reads": 2,
+      "totalMs": 6
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 45.60350000002654,
+      "readMs": 21.846100000024308,
+      "reads": 2,
+      "totalMs": 74
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 13.931000000011409,
+      "readMs": 12.027999999991152,
+      "reads": 2,
+      "totalMs": 31
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 2.5364000000117812,
+      "readMs": 12.807200000010198,
+      "reads": 2,
+      "totalMs": 18
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 19.6706000000122,
+      "readMs": 35.64990000001853,
+      "reads": 2,
+      "totalMs": 64
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 29.2728000000061,
+      "readMs": 29.549599999998463,
+      "reads": 2,
+      "totalMs": 65
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 18.109700000000885,
+      "readMs": 27.678000000014435,
+      "reads": 2,
+      "totalMs": 50
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 33.00920000000042,
+      "readMs": 33.02089999997406,
+      "reads": 2,
+      "totalMs": 73
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 27.03760000001057,
+      "readMs": 35.11280000000261,
+      "reads": 2,
+      "totalMs": 67
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 24.780200000008335,
+      "readMs": 23.427800000004936,
+      "reads": 2,
+      "totalMs": 54
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 32.33389999999781,
+      "readMs": 24.878899999981513,
+      "reads": 2,
+      "totalMs": 67
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 29.24770000000717,
+      "readMs": 23.984599999996135,
+      "reads": 2,
+      "totalMs": 60
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 36.54120000000694,
+      "readMs": 21.013299999991432,
+      "reads": 2,
+      "totalMs": 61
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 30.521000000007916,
+      "readMs": 22.722000000008848,
+      "reads": 2,
+      "totalMs": 62
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 34.848400000017136,
+      "readMs": 5.871899999998277,
+      "reads": 1,
+      "totalMs": 41
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 4.333799999993062,
+      "readMs": 1.693700000003446,
+      "reads": 1,
+      "totalMs": 6
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 4.299100000003818,
+      "readMs": 1.5394000000087544,
+      "reads": 1,
+      "totalMs": 6
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 2.6238000000012107,
+      "readMs": 0.9574999999895226,
+      "reads": 1,
+      "totalMs": 4
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 3.0187999999907333,
+      "readMs": 0.7828000000154134,
+      "reads": 1,
+      "totalMs": 3
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 2.8122999999905005,
+      "readMs": 1.1582999999809545,
+      "reads": 1,
+      "totalMs": 5
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 2.2494000000006054,
+      "readMs": 0.6533000000054017,
+      "reads": 1,
+      "totalMs": 2
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 4.483399999997346,
+      "readMs": 0.9272999999811873,
+      "reads": 1,
+      "totalMs": 5
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 3.9082000000053085,
+      "readMs": 0.9488000000128523,
+      "reads": 1,
+      "totalMs": 5
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 5.524000000004889,
+      "readMs": 1.6570000000065193,
+      "reads": 1,
+      "totalMs": 7
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 2.8567000000039116,
+      "readMs": 1.6221000000077765,
+      "reads": 1,
+      "totalMs": 5
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 2.9980999999970663,
+      "readMs": 1.0719000000099186,
+      "reads": 1,
+      "totalMs": 4
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 1.8660999999847263,
+      "readMs": 1.6209000000089873,
+      "reads": 1,
+      "totalMs": 4
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 3.7141000000119675,
+      "readMs": 54.62369999999646,
+      "reads": 1,
+      "totalMs": 58
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 18.34409999998752,
+      "readMs": 1.3531000000075437,
+      "reads": 1,
+      "totalMs": 20
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 11.380999999993946,
+      "readMs": 17.22809999997844,
+      "reads": 2,
+      "totalMs": 29
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 174.56510000000708,
+      "readMs": 17.44149999995716,
+      "reads": 2,
+      "totalMs": 192
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 11.041900000011083,
+      "readMs": 33.32529999999679,
+      "reads": 2,
+      "totalMs": 45
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 6.293800000014016,
+      "readMs": 12.941700000024866,
+      "reads": 2,
+      "totalMs": 19
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 5.303799999994226,
+      "readMs": 7.212699999974575,
+      "reads": 2,
+      "totalMs": 13
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 5.276099999988219,
+      "readMs": 9.4769999999844,
+      "reads": 2,
+      "totalMs": 15
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 10.357999999978347,
+      "readMs": 27.713600000017323,
+      "reads": 2,
+      "totalMs": 38
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 6.228799999982584,
+      "readMs": 9.14770000000135,
+      "reads": 2,
+      "totalMs": 16
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 5.929999999993015,
+      "readMs": 8.968199999973876,
+      "reads": 2,
+      "totalMs": 15
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 16.075800000020536,
+      "readMs": 16.89729999998235,
+      "reads": 2,
+      "totalMs": 33
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 7.09320000000298,
+      "readMs": 9.202000000019325,
+      "reads": 2,
+      "totalMs": 17
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 5.650699999998324,
+      "readMs": 7.213599999988219,
+      "reads": 2,
+      "totalMs": 13
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 6.3188999999838416,
+      "readMs": 12.819699999992736,
+      "reads": 2,
+      "totalMs": 19
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 11.056600000010803,
+      "readMs": 17.131300000008196,
+      "reads": 2,
+      "totalMs": 29
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 33.74419999998645,
+      "readMs": 7.184299999993527,
+      "reads": 2,
+      "totalMs": 41
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 3.739499999996042
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 2.679200000013225
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 2.2023999999801163
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 2.2036000000080094
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 2.4879000000073574
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 2.231499999994412
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 2.4161999999778345
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 2.1489000000001397
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 2.9504000000015367
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 2.465599999995902
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 2.8060000000114087
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 2.3329999999841675
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 2.4461000000010245
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 2.543599999975413
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 2.590299999981653
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 1.6037999999825843
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 1.1212999999988824
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 0.9335999999893829
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 1.0063000000081956
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 1.0563999999722
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 0.9236000000091735
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 1.0040999999910127
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 0.9275999999954365
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 1.3280999999842606
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 0.9549000000115484
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 32.30000000001746
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 1.5323999999964144
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 1.1735000000044238
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 0.8919000000169035
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 0.8672999999835156
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 101.95239999998012
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 166.41969999999856
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 205.4161000000022
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 269.7869000000064
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 76.67379999998957
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 79.20509999999194
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 44.780200000008335
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 60.663000000000466
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 58.699500000017
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 68.58309999998892
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 128.51420000000508
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 52.828100000013364
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 62.20000000001164
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 43.79590000002645
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 105.37980000002426
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 143.70689999999013
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 112.9383000000089
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 134.4149000000034
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 113.02439999999478
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 138.89650000000256
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 218.35839999999735
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 143.7317000000039
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 117.59829999998328
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 104.80079999999725
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 152.9441999999981
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 148.0682000000088
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 101.71400000000722
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 78.19750000000931
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 121.73139999998966
+    },
+    {
+      "condition": "cpu-15-of-16-cores",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 161.23259999998845
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 4691.085300000006,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 4691
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 2663.8627999999735,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 2664
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 6657.26979999998,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 6657
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 6728.58620000002,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 6728
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 6665.666200000007,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 6666
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 4646.197199999995,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 4647
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 6675.744299999991,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 6675
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 2689.2381999999925,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 2689
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 6707.636200000008,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 6708
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 6717.402299999958,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 6717
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 672.4339000000036,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 673
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 675.7044999999925,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 676
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 4691.204199999978,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 4692
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 6684.253099999973,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 6684
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "focus",
+      "verdict": "REFUTED",
+      "actMs": 6690.973300000012,
+      "readMs": 0,
+      "reads": 0,
+      "totalMs": 6691
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 40.1362000000081,
+      "readMs": 66.6710000000312,
+      "reads": 2,
+      "totalMs": 107
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 57.664899999974295,
+      "readMs": 61.05950000003213,
+      "reads": 2,
+      "totalMs": 119
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 29.836000000010245,
+      "readMs": 51.0295000000624,
+      "reads": 2,
+      "totalMs": 81
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 28.710499999986496,
+      "readMs": 46.46159999992233,
+      "reads": 2,
+      "totalMs": 75
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 27.978100000007544,
+      "readMs": 46.28970000008121,
+      "reads": 2,
+      "totalMs": 75
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 63.04810000001453,
+      "readMs": 80.4777999999933,
+      "reads": 2,
+      "totalMs": 143
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 129.07579999999143,
+      "readMs": 58.24089999997523,
+      "reads": 2,
+      "totalMs": 187
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 55.15690000000177,
+      "readMs": 52.038500000024214,
+      "reads": 2,
+      "totalMs": 107
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 30.085900000005495,
+      "readMs": 59.77610000001732,
+      "reads": 2,
+      "totalMs": 90
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 48.195999999996275,
+      "readMs": 55.943600000056904,
+      "reads": 2,
+      "totalMs": 104
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 44.76110000000335,
+      "readMs": 71.19819999998435,
+      "reads": 2,
+      "totalMs": 116
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 35.4149000000325,
+      "readMs": 39.74550000001909,
+      "reads": 2,
+      "totalMs": 76
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 55.77889999997569,
+      "readMs": 60.61089999997057,
+      "reads": 2,
+      "totalMs": 116
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 32.48060000000987,
+      "readMs": 52.60969999991357,
+      "reads": 2,
+      "totalMs": 86
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "window_state",
+      "verdict": "CONFIRMED",
+      "actMs": 24.455100000021048,
+      "readMs": 56.86310000001686,
+      "reads": 2,
+      "totalMs": 81
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 4.311300000001211,
+      "readMs": 3.6437000000150874,
+      "reads": 2,
+      "totalMs": 9
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 3.3747999999905005,
+      "readMs": 4.896599999978207,
+      "reads": 2,
+      "totalMs": 9
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 4.505999999993946,
+      "readMs": 3.956899999990128,
+      "reads": 2,
+      "totalMs": 9
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 3.878499999991618,
+      "readMs": 3.5926000000326894,
+      "reads": 2,
+      "totalMs": 8
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 4.130200000014156,
+      "readMs": 4.435899999982212,
+      "reads": 2,
+      "totalMs": 8
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 3.9923999999882653,
+      "readMs": 3.4182000000728294,
+      "reads": 2,
+      "totalMs": 7
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 5.3342999999877065,
+      "readMs": 3.8742000000202097,
+      "reads": 2,
+      "totalMs": 9
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 17.28100000001723,
+      "readMs": 4.440699999977369,
+      "reads": 2,
+      "totalMs": 22
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 3.445300000021234,
+      "readMs": 3.287799999990966,
+      "reads": 2,
+      "totalMs": 7
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 2.67339999997057,
+      "readMs": 3.070800000044983,
+      "reads": 2,
+      "totalMs": 6
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 2.9614999999757856,
+      "readMs": 3.4482999999891035,
+      "reads": 2,
+      "totalMs": 7
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 2.5020999999833293,
+      "readMs": 3.1076999999932013,
+      "reads": 2,
+      "totalMs": 6
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 1.957700000028126,
+      "readMs": 2.8674999999348074,
+      "reads": 2,
+      "totalMs": 6
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 1.9313000000547618,
+      "readMs": 2.2290000000502914,
+      "reads": 2,
+      "totalMs": 4
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "write_file",
+      "verdict": "CONFIRMED",
+      "actMs": 1.4322000000393018,
+      "readMs": 1.7382999999681488,
+      "reads": 2,
+      "totalMs": 4
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 26.194299999973737,
+      "readMs": 6.338500000012573,
+      "reads": 1,
+      "totalMs": 32
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 9.40490000002319,
+      "readMs": 2.7505000000237487,
+      "reads": 1,
+      "totalMs": 13
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 5.392999999981839,
+      "readMs": 1.6476000000257045,
+      "reads": 1,
+      "totalMs": 7
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 5.861800000013318,
+      "readMs": 5.782899999991059,
+      "reads": 1,
+      "totalMs": 12
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 5.183600000047591,
+      "readMs": 1.5538999999989755,
+      "reads": 1,
+      "totalMs": 6
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 6.669300000008661,
+      "readMs": 1.3227000000188127,
+      "reads": 1,
+      "totalMs": 8
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 2.404500000004191,
+      "readMs": 0.8201999999582767,
+      "reads": 1,
+      "totalMs": 3
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 2.041800000006333,
+      "readMs": 0.882999999972526,
+      "reads": 1,
+      "totalMs": 3
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 2.160700000007637,
+      "readMs": 1.044899999978952,
+      "reads": 1,
+      "totalMs": 3
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "REFUTED",
+      "actMs": 2.056299999996554,
+      "readMs": 26.86429999995744,
+      "reads": 1,
+      "totalMs": 29
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 3.238599999982398,
+      "readMs": 3.0307999999495223,
+      "reads": 1,
+      "totalMs": 7
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 7.37779999995837,
+      "readMs": 2.7687000000150874,
+      "reads": 1,
+      "totalMs": 10
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 4.731399999989662,
+      "readMs": 2.5240000000339933,
+      "reads": 1,
+      "totalMs": 8
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 4.4584000000031665,
+      "readMs": 3.547100000025239,
+      "reads": 1,
+      "totalMs": 8
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "clipboard",
+      "verdict": "CONFIRMED",
+      "actMs": 5.788100000005215,
+      "readMs": 2.503400000045076,
+      "reads": 1,
+      "totalMs": 8
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 21.898500000010245,
+      "readMs": 22.57799999997951,
+      "reads": 2,
+      "totalMs": 45
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 89.32999999995809,
+      "readMs": 25.449399999983143,
+      "reads": 2,
+      "totalMs": 115
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 20.144800000009127,
+      "readMs": 25.79360000003362,
+      "reads": 2,
+      "totalMs": 46
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 17.020799999998417,
+      "readMs": 22.335299999976996,
+      "reads": 2,
+      "totalMs": 40
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 16.352899999998044,
+      "readMs": 23.53330000001006,
+      "reads": 2,
+      "totalMs": 40
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 11.889199999975972,
+      "readMs": 20.742099999974016,
+      "reads": 2,
+      "totalMs": 33
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 13.150400000042282,
+      "readMs": 22.491899999964517,
+      "reads": 2,
+      "totalMs": 36
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 18.69830000004731,
+      "readMs": 25.648400000005495,
+      "reads": 2,
+      "totalMs": 45
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 20.364699999976438,
+      "readMs": 20.558699999994133,
+      "reads": 2,
+      "totalMs": 41
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 23.32610000000568,
+      "readMs": 21.993499999982305,
+      "reads": 2,
+      "totalMs": 46
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 19.244099999952596,
+      "readMs": 21.867199999978766,
+      "reads": 2,
+      "totalMs": 41
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 17.237599999993108,
+      "readMs": 20.027799999981653,
+      "reads": 2,
+      "totalMs": 38
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 15.12609999999404,
+      "readMs": 18.129599999985658,
+      "reads": 2,
+      "totalMs": 33
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 16.825799999991432,
+      "readMs": 19.400899999949615,
+      "reads": 2,
+      "totalMs": 37
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "tool",
+      "name": "volume",
+      "verdict": "CONFIRMED",
+      "actMs": 23.570300000021234,
+      "readMs": 21.821799999976065,
+      "reads": 2,
+      "totalMs": 45
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 11.18450000003213
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 6.140400000032969
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 3.195000000006985
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 3.122299999988172
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 2.9971999999834225
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 4.911099999968428
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 25.5458000000217
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 3.115700000023935
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 3.0636999999987893
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 4.87320000003092
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 3.258200000040233
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 3.2525999999488704
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 2.2537000000011176
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 2.089299999992363
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA focused element",
+      "readMs": 2.9557999999960884
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 3.325200000021141
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 3.233799999987241
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 2.965199999976903
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 2.115499999956228
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 2.8245999999926426
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 1.338599999959115
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 2.146999999997206
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 2.791200000036042
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 30.98469999997178
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 3.1860999999917112
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 2.6168000000179745
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 1.9785000000265427
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 1.7742000000434928
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 1.6692000000039116
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "foreground window",
+      "readMs": 1.8021000000298955
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 33.243900000001304
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 35.01319999998668
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 45.27820000000065
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 30.446799999976065
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 29.944799999997485
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 48.05189999996219
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 26.47080000001006
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 29.999599999981
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 31.2160000000149
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 30.51739999995334
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 38.23239999997895
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 34.20110000000568
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 30.41830000001937
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 41.11249999998836
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "window list",
+      "readMs": 31.239200000010896
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 119.70850000000792
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 43.91790000000037
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 65.96880000003148
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 48.1129999999539
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 52.92570000002161
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 60.6074999999837
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 36.01270000002114
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 58.15929999999935
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 55.13870000001043
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 40.98170000000391
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 68.961100000015
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 50.229799999971874
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 55.147200000006706
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 42.7783000000054
+    },
+    {
+      "condition": "20-extra-windows",
+      "kind": "reader",
+      "name": "UIA tree (240 elements)",
+      "readMs": 50.45489999995334
+    }
+  ],
+  "reps": 15
+}

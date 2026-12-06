@@ -23,6 +23,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
+import { traced } from "./provenance.js";
 
 // A backup is only worth taking if it can be taken quickly and kept cheaply.
 // Above this the honest answer is that we did not save a copy, which the user
@@ -134,7 +135,9 @@ export async function restoreFile(reversal, { readBack }) {
     // Put it back to not existing. `force` so a file already gone is success,
     // not an error — the desired state is what matters, not who removed it.
     try {
-      await fs.rm(filePath, { force: true });
+      // Recorded so a CONFIRMED restore can be checked against a read made
+      // after it (provenance.js), not just against its label.
+      await traced("fs.rm", () => fs.rm(filePath, { force: true }));
     } catch (error) {
       // The layer reporting its OWN failure. evidence() allows method ===
       // actedVia only for REFUTED, and this is exactly that case: a capability
@@ -172,7 +175,7 @@ export async function restoreFile(reversal, { readBack }) {
   }
 
   try {
-    await fs.writeFile(filePath, expected, "utf8");
+    await traced("fs.writeFile", () => fs.writeFile(filePath, expected, "utf8"));
   } catch (error) {
     return {
       restored: false, verdict: "REFUTED",

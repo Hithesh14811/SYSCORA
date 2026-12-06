@@ -61,7 +61,10 @@ function webToolset({ page = {}, elements = [], best = null, field = null, after
   const state = {
     url: page.url ?? "https://example.com/",
     title: page.title ?? "Example",
-    readyState: "complete"
+    readyState: "complete",
+    // Read by web_scroll through its own currentState calls on each side of the
+    // scroll, as the real CDP adapter reports it.
+    scroll: { x: 0, y: 0 }
   };
   const adapter = {
     ...baseAdapter(),
@@ -89,7 +92,11 @@ function webToolset({ page = {}, elements = [], best = null, field = null, after
         case "click": return clickResult ?? { performed: true, target: params.target };
         case "type": return typeResult ?? { performed: true, landed: String(params.text ?? ""), length: String(params.text ?? "").length };
         case "pressKey": return { performed: true, key: "Enter" };
-        case "scroll": return { performed: true, moved: true, scrollBefore: { x: 0, y: 0 }, scrollAfter: { x: 0, y: 600 } };
+        case "scroll": {
+          const from = state.scroll.y;
+          state.scroll = { x: 0, y: from + (Number(params.y) || 600) };
+          return { performed: true, moved: true, scrollBefore: { x: 0, y: from }, scrollAfter: { ...state.scroll } };
+        }
         default: return {};
       }
     }
@@ -395,7 +402,10 @@ test("scrolling past the end of a page says so rather than reporting progress", 
     ...baseAdapter(),
     browserDomAction: async (operation) => (operation === "scroll"
       ? { performed: true, moved: false, scrollBefore: { x: 0, y: 900 }, scrollAfter: { x: 0, y: 900 } }
-      : {})
+      // The page's own position, read before and after; it stays at the end.
+      : operation === "currentState"
+        ? { url: "https://example.com/", title: "Example", readyState: "complete", scroll: { x: 0, y: 900 } }
+        : {})
   };
   const result = await toolsetOver(stuck).execute("web_scroll", { y: 600 });
   assert.match(result.text, /did not move/);
@@ -405,11 +415,16 @@ test("scrolling past the end of a page says so rather than reporting progress", 
 
 test("the volume can be read and set, which took the Settings app before", async () => {
   const calls = [];
+  // An endpoint that remembers what it was set to, because the tool reads the
+  // level back through a separate call after setting it (see provenance.js).
+  const endpoint = { percent: 40, muted: false };
   const adapter = {
     ...baseAdapter(),
-    readSystemVolume: async () => { calls.push("read"); return { available: true, percent: 40, muted: false }; },
+    readSystemVolume: async () => { calls.push("read"); return { available: true, ...endpoint }; },
     setSystemVolume: async (percent, options) => {
       calls.push(`set:${percent}:${options?.mute}`);
+      if (Number.isFinite(Number(percent))) endpoint.percent = Number(percent);
+      if (options?.mute != null) endpoint.muted = options.mute === true;
       return { applied: true, percent, muted: options?.mute === true };
     }
   };
@@ -427,7 +442,8 @@ test("the volume can be read and set, which took the Settings app before", async
   // Muting must not move the level it is at.
   const muted = await toolset.execute("volume", { mute: true });
   assert.match(muted.text, /muted/);
-  assert.ok(calls.some((entry) => entry.startsWith("set:40:true")), "mute alone must keep the current level");
+  // The endpoint is at 26 now (it remembers), so 26 is the level to keep.
+  assert.ok(calls.some((entry) => entry.startsWith("set:26:true")), "mute alone must keep the current level");
 });
 
 test("a volume the endpoint did not accept is not reported as set", async () => {

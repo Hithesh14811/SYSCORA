@@ -408,7 +408,9 @@ test("playing a podcast is reported as a podcast, not as the track", async () =>
       available: true,
       playedEpisode: true,
       playback: { playing: true, nowPlaying: "Shake It Off - Taylor Swift" }
-    })
+    }),
+    // The title is read from the window list after the play call (provenance.js).
+    listWindows: async () => [{ WindowHandle: 12, ProcessName: "Spotify", MainWindowTitle: "Shake It Off - Taylor Swift" }]
   });
   const result = await toolsetOver(adapter).execute("play_music", { query: "Shake It Off Taylor Swift" });
   assert.match(result.text, /PODCAST EPISODE/);
@@ -423,7 +425,8 @@ test("an ordinary song still reports plainly", async () => {
       available: true,
       playedEpisode: false,
       playback: { playing: true, nowPlaying: "Taylor Swift - Shake It Off" }
-    })
+    }),
+    listWindows: async () => [{ WindowHandle: 12, ProcessName: "Spotify", MainWindowTitle: "Taylor Swift - Shake It Off" }]
   });
   const result = await toolsetOver(adapter).execute("play_music", { query: "Shake It Off Taylor Swift" });
   assert.match(result.text, /Playing "Taylor Swift - Shake It Off"/);
@@ -433,9 +436,23 @@ test("an ordinary song still reports plainly", async () => {
 // ---- launch grounded on SYSCORA again, through a second code path ----------
 
 function launchToolset(windows, launchResult = { application: "WhatsApp", failureCategory: "APPLICATION_NOT_INSTALLED" }) {
-  const adapter = baseAdapter({ listWindows: async () => windows });
+  // Whatever window.activate was given is the window in front afterwards — the
+  // reading launch takes AFTER it acts, since the window list predates the act
+  // (provenance.js).
+  let front = null;
+  const adapter = baseAdapter({
+    listWindows: async () => windows,
+    getForegroundWindow: async () => front
+  });
   return buildToolset({
-    registry: { get: () => ({ execute: async () => launchResult }) },
+    registry: {
+      get: (name) => ({
+        execute: async (inputs) => {
+          if (name === "window.activate") front = { windowId: String(inputs?.windowId ?? ""), processName: "?" };
+          return launchResult;
+        }
+      })
+    },
     adapter
   });
 }
@@ -490,18 +507,18 @@ test("asking to scroll down 6 scrolls down, which the sign convention got backwa
   // 20 — and was returned to the TOP each time, because positive meant up.
   const down = await scrollWith({ notches: 6 });
   assert.equal(down.wheel, -6, "a plain number must mean the direction a person means: down");
-  assert.match(down.text, /Scrolled down 6 notches/);
+  assert.match(down.text, /wheel down 6 notches/);
 });
 
 test("direction can be said outright, and the reply says which way it went", async () => {
   const up = await scrollWith({ direction: "up", notches: 3 });
   assert.equal(up.wheel, 3);
-  assert.match(up.text, /Scrolled up 3 notches/,
+  assert.match(up.text, /wheel up 3 notches/,
     "'Scrolled.' gave no clue it had been going the wrong way for four steps");
 
   const down = await scrollWith({ direction: "down", notches: 4 });
   assert.equal(down.wheel, -4);
-  assert.match(down.text, /Scrolled down 4 notches/);
+  assert.match(down.text, /wheel down 4 notches/);
 });
 
 test("a negative notch count still means down, so older callers are unaffected", async () => {

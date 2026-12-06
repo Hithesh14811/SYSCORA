@@ -93,7 +93,9 @@ test("a volume that lands nowhere near the request is not reported as the volume
       capabilities: {
         "system.volume.set": async (inputs) => ({
           requestedPercent: inputs.percent, percent: 5, muted: false, peak: 0, applied: true
-        })
+        }),
+        // The endpoint really is at 5, and the separate read after the set says so.
+        "system.volume.inspect": async () => ({ available: true, percent: 5, muted: false, peak: 0 })
       }
     }
   });
@@ -117,11 +119,68 @@ test("ordinary endpoint quantisation is still a confirmation", () => {
         capabilities: {
           "system.volume.set": async (inputs) => ({
             requestedPercent: inputs.percent, percent: inputs.percent - 1, muted: false, peak: 0, applied: true
-          })
+          }),
+          "system.volume.inspect": async () => ({ available: true, percent: 39, muted: false, peak: 0 })
         }
       }
     });
     const outcome = await toolset.execute("volume", { percent: 40 });
     assert.equal(outcome.raw.evidence.verdict, CONFIRMED, "one point of quantisation must not read as failure");
   })();
+});
+
+// ---------------------------------------------------------------------------
+// THE MATRIX THE REVISED PAPER REPORTS (fixtures/fault-matrix.js): every arm
+// executed in every cell, every cell scored against whether the change really
+// happened, and three faults that make the reader wrong. These hold its
+// headline in CI. Each was watched failing — with the receipt's verdict forced
+// to CONFIRMED, with the mock's healthy readers made constant, and with the
+// lying readers turned honest — before it was kept.
+
+import { FAULT_ORDER, MATRIX_CALLS, runRow, score } from "./fixtures/fault-matrix.js";
+
+let matrixRows = null;
+async function matrix() {
+  if (!matrixRows) {
+    matrixRows = [];
+    for (const call of MATRIX_CALLS) matrixRows.push(await runRow(call));
+  }
+  return matrixRows;
+}
+const reachedCells = (rows, faults) => rows.flatMap((row) => faults
+  .filter((fault) => row.cells[fault].reached)
+  .map((fault) => ({ label: row.label, fault, ...row.cells[fault] })));
+
+test("on a healthy machine every tool with a reader confirms, and none reports failure", async () => {
+  const rows = await matrix();
+  assert.deepEqual(rows.filter((row) => row.healthy.told === "failure").map((row) => row.label), [],
+    "a tool that reports failure with no fault injected is a false failure the mock invented");
+  const confirmed = rows.filter((row) => row.healthy.told === "success").length;
+  assert.ok(confirmed >= 25, `only ${confirmed} calls confirm on a healthy machine`);
+});
+
+test("with an honest reader, the gate never tells the user something happened that did not", async () => {
+  const rows = await matrix();
+  const honest = ["silent-no-op", "wrong-target", "actuator-throws", "reader-blind", "reader-stale"];
+  const cells = reachedCells(rows, honest);
+  const wrong = cells.filter((cell) => score(cell, "gated") === "false-success")
+    .map((cell) => `${cell.label} / ${cell.fault}: ${JSON.stringify(cell.gated.text.slice(0, 120))}`);
+  assert.deepEqual(wrong, []);
+  // THIS MUST BE ABLE TO FAIL: the same cells, ungated, must contain false
+  // successes, or the faults are not landing and the zero above is vacuous.
+  const ungated = cells.filter((cell) => score(cell, "ungated") === "false-success").length;
+  assert.ok(ungated >= 50, `the ungated agent claimed only ${ungated} false successes — the faults are not landing`);
+});
+
+test("a reader that lies is the residual: the mimic fools the gate wherever it confirms", async () => {
+  // Not a property to be proud of — a property to keep TRUE, because it is what
+  // the paper says. If this ever fails, either the mimic stopped lying (the
+  // experiment broke) or a tool learned to detect a perfect lie (read why).
+  const rows = await matrix();
+  const confirmsWhenHealthy = new Set(rows.filter((row) => row.healthy.verdict === "CONFIRMED").map((row) => row.label));
+  const mimic = reachedCells(rows, ["reader-mimic"]).filter((cell) => confirmsWhenHealthy.has(cell.label));
+  const fooled = mimic.filter((cell) => score(cell, "gated") === "false-success").length;
+  assert.ok(mimic.length > 0 && fooled >= mimic.length - 2,
+    `the mimic fooled the gate in ${fooled} of ${mimic.length} cells`);
+  for (const fault of FAULT_ORDER) assert.ok(reachedCells(rows, [fault]).length > 0, `${fault} reached nothing`);
 });

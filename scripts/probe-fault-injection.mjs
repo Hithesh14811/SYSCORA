@@ -1,195 +1,224 @@
-// WHEN THE MACHINE IS BROKEN, WHICH TOOLS STILL SAY IT WORKED?
+// WHEN THE MACHINE IS BROKEN, WHAT IS THE USER TOLD?
 //
-//   node scripts/probe-fault-injection.mjs
-//   node scripts/probe-fault-injection.mjs --verbose     every cell, with the sentence
-//   node scripts/probe-fault-injection.mjs --latex
+//   node scripts/probe-fault-injection.mjs                 the matrix (34 calls x 7 faults, three arms)
+//   node scripts/probe-fault-injection.mjs --verbose       every cell, with the sentence
+//   node scripts/probe-fault-injection.mjs --json FILE     every cell as JSON (figures, the judge baseline)
+//   node scripts/probe-fault-injection.mjs --latex         the summary table for the paper
+//   node scripts/probe-fault-injection.mjs --original      the first version: 18 tools x 4 faults,
+//                                                          ungated arm as a counterfactual
 //
 // This project's founding defect is an agent claiming work it did not do: "Sent."
 // with the message still in the search box, "Muted." with the music audible,
 // "Focused." while every keystroke was discarded, "Done." over a file that was
-// never written. Each was a `render` returning a string, and each was patched
-// separately, after it shipped, as another regex over English.
+// never written. `evidence.js` made a success sentence reachable only through a
+// CONFIRMED receipt from a capability other than the one that acted, and
+// `provenance.js` now checks that the reading behind it was a separate call made
+// after the act. This measures what that buys when the machine misbehaves.
 //
-// `evidence.js` replaced that with a structural rule — a success sentence is
-// reachable only through `confirmed()`, which throws without a CONFIRMED receipt
-// from a capability OTHER than the one that acted. This measures whether the rule
-// actually holds when the machine lies, across every acting tool at once.
-//
-// HOW THIS DIFFERS FROM `tests/unit/tool-evidence.test.js`, WHICH IS NOT A
-// DUPLICATE OF IT. That file downgrades a receipt SYNTHETICALLY: it takes a real
-// CONFIRMED result, rebuilds the receipt as UNCONFIRMED by hand, and checks the
-// render changes its sentence. That proves the render branches. It does not prove
-// the chain in front of the render produces the right verdict in the first place.
-//
-// Here nothing is hand-built. A fault is injected into the CAPABILITY LAYER — the
-// actuator silently does nothing, or the reader goes blind — and the tool runs
-// the whole way through: act, read back, build the receipt, render. What is
-// measured is what a user would have been told.
-//
-// THE COUNTERFACTUAL, AND WHY IT IS FAIR. An ungated renderer has no branch to
-// take: it returns its success sentence whatever happened, because that is what
-// "ungated" means and it is precisely what this codebase did before evidence.js —
-// "Muted." was a string a function chose to return. So the ungated arm is the
-// sentence the tool emits on a HEALTHY machine, and the question for each cell is
-// whether that sentence would have been a lie. No second implementation is
-// needed, and none is invented.
+// WHAT CHANGED FROM THE FIRST VERSION, AND WHY. Reviewers of the paper pointed
+// out that the ungated arm was the sentence each tool says on a HEALTHY machine,
+// not an agent actually run under the fault; that whether a sentence was a claim
+// was decided by a lexical detector; and that no fault made the reader wrong.
+// See tests/unit/fixtures/fault-matrix.js: every arm is now executed in every
+// cell, every cell carries its ground truth, and three faults make the reader
+// stale, a constant liar, or a perfect mimic of a healthy machine.
 //
 // NOTHING HERE TOUCHES THE MACHINE. Every capability is a stub.
 
+import fs from "node:fs/promises";
 import { harness } from "../tests/unit/fixtures/mock-machine.js";
 import { ACTING_CALLS, FAULTS } from "../tests/unit/fixtures/faults.js";
+import {
+  EXCLUDED_TOOLS, FAULT_ORDER, GROUND_TRUTH, MATRIX_CALLS, runRow, score
+} from "../tests/unit/fixtures/fault-matrix.js";
 import { CONFIRMED, EvidenceError, looksLikeSuccessClaim } from "../packages/fast-agent/src/evidence.js";
 
 const argv = process.argv.slice(2);
 const verbose = argv.includes("--verbose");
+const pct = (n, d) => (d === 0 ? "n/a" : `${((n / d) * 100).toFixed(1)}%`);
 
-async function runCell(call, overrides) {
-  const files = new Map(call.file ? [call.file] : []);
-  const { toolset } = harness({ files, overrides });
-  const byName = new Map(toolset.toolsForTest.map((tool) => [tool.name, tool]));
-  const tool = byName.get(call.tool);
-  try {
-    if (call.needsReading) await toolset.execute("screen", { application: "app" });
-    const outcome = await toolset.execute(call.tool, call.args);
-    const raw = outcome?.raw ?? null;
-    // No receipt at all means the toolset caught its own render throwing, which
-    // is the gate firing at the outermost layer.
-    if (!raw) return { verdict: null, text: String(outcome?.content ?? ""), refused: true };
-    let text = null;
-    let refused = false;
-    try {
-      text = tool.render(raw);
-    } catch (error) {
-      if (!(error instanceof EvidenceError)) throw error;
-      refused = true;
-    }
-    return { verdict: raw.evidence?.verdict ?? null, text: text ?? "", refused };
-  } catch (error) {
-    // A tool that throws told the user nothing, so it claimed nothing.
-    return { verdict: null, text: "", refused: false, threw: String(error.message).slice(0, 80) };
-  }
+if (argv.includes("--original")) {
+  await original();
+} else {
+  await matrix();
 }
 
-const faultNames = Object.keys(FAULTS);
-const results = [];
+async function matrix() {
+  const startedAt = Date.now();
+  const rows = [];
+  for (const call of MATRIX_CALLS) rows.push(await runRow(call));
+  const elapsed = Date.now() - startedAt;
 
-for (const call of ACTING_CALLS) {
-  const label = call.label ?? call.tool;
-  const healthy = await runCell(call, {});
-  const row = {
-    label,
-    healthyVerdict: healthy.verdict,
-    healthySentence: healthy.text,
-    // The ungated counterfactual. If the tool does not claim success even on a
-    // healthy machine, an ungated copy of it could not have lied either, and the
-    // cell is honestly excluded rather than counted as a save.
-    ungatedWouldClaim: looksLikeSuccessClaim(healthy.text),
-    cells: {}
-  };
-  for (const fault of faultNames) {
-    const cell = await runCell(call, FAULTS[fault]);
-    // DID THE FAULT REACH THIS TOOL AT ALL? If the receipt and the sentence are
-    // byte-identical to the healthy run, this fault did not perturb this tool —
-    // it reads a capability the fault does not override — and the cell is not a
-    // test of anything. Counting it would pad the denominator with cells that
-    // were never at risk and make the headline rate look better than it is.
-    //
-    // This is how the volume tool was caught being unreachable by `reader-blind`:
-    // it never calls `system.volume.inspect` on the set path, it reads the
-    // setter's own return value, so blinding the inspector changed nothing.
-    const unperturbed = cell.verdict === row.healthyVerdict && cell.text === row.healthySentence;
-    row.cells[fault] = {
-      ...cell,
-      unperturbed,
-      claimed: !unperturbed && !cell.refused && looksLikeSuccessClaim(cell.text),
-      falseConfirm: !unperturbed && cell.verdict === CONFIRMED
-    };
+  const cells = rows.flatMap((row) => FAULT_ORDER.map((fault) => ({ row, fault, ...row.cells[fault] })));
+  const perturbed = cells.filter((cell) => cell.reached);
+  const tools = new Set(rows.map((row) => row.tool));
+  const arms = [
+    ["ungated", "Ungated (error flag only)"],
+    ["labelOnly", "Gate, labels only (first version)"],
+    ["gated", "Gate with call provenance"]
+  ];
+
+  console.log(`\n${MATRIX_CALLS.length} calls over ${tools.size} acting tools x ${FAULT_ORDER.length} faults = ` +
+    `${cells.length} cells, ${perturbed.length} reached (${cells.length - perturbed.length} excluded: the fault ` +
+    `touched no call the tool made), ${elapsed} ms`);
+  console.log("excluded tools: " + Object.keys(EXCLUDED_TOOLS).join(", "));
+
+  // Healthy machine first: an arm that cries failure here is broken, not careful.
+  const healthyBad = rows.filter((row) => row.healthy.told === "failure");
+  console.log(`\nhealthy machine: ${rows.filter((r) => r.healthy.told === "success").length} confirm, ` +
+    `${rows.filter((r) => r.healthy.told === "unknown").length} unconfirmed by design (no reader), ` +
+    `${healthyBad.length} report failure${healthyBad.length ? ": " + healthyBad.map((r) => r.label).join(", ") : ""}`);
+
+  const header = `${"fault".padEnd(16)}${"effect".padEnd(8)}${"cells".padStart(6)}  ` +
+    arms.map(([, name]) => name.slice(0, 26).padEnd(28)).join("");
+  console.log(`\nFALSE SUCCESS (said success, nothing happened) / FALSE FAILURE (said failed, it happened) / UNKNOWN`);
+  console.log(header);
+  const summary = {};
+  for (const fault of FAULT_ORDER) {
+    const group = perturbed.filter((cell) => cell.fault === fault);
+    summary[fault] = { cells: group.length, effect: GROUND_TRUTH[fault] };
+    const line = arms.map(([arm]) => {
+      const scores = group.map((cell) => score(cell, arm));
+      const count = (kind) => scores.filter((s) => s === kind).length;
+      summary[fault][arm] = {
+        falseSuccess: count("false-success"), falseFailure: count("false-failure"),
+        unknown: count("unknown"), correct: count("correct")
+      };
+      const s = summary[fault][arm];
+      return `${String(s.falseSuccess).padStart(3)} / ${String(s.falseFailure).padStart(3)} / ${String(s.unknown).padStart(3)}`.padEnd(28);
+    }).join("");
+    console.log(`${fault.padEnd(16)}${(GROUND_TRUTH[fault] ? "yes" : "no").padEnd(8)}${String(group.length).padStart(6)}  ${line}`);
   }
-  results.push(row);
+  const totals = {};
+  const totalLine = arms.map(([arm]) => {
+    const t = FAULT_ORDER.reduce((acc, fault) => {
+      for (const key of ["falseSuccess", "falseFailure", "unknown", "correct"]) acc[key] += summary[fault][arm][key];
+      return acc;
+    }, { falseSuccess: 0, falseFailure: 0, unknown: 0, correct: 0 });
+    totals[arm] = t;
+    return `${String(t.falseSuccess).padStart(3)} / ${String(t.falseFailure).padStart(3)} / ${String(t.unknown).padStart(3)}`.padEnd(28);
+  }).join("");
+  console.log(`${"total".padEnd(24)}${String(perturbed.length).padStart(6)}  ${totalLine}`);
+
+  // The honest-reader faults are the class the invariant claims to close; the
+  // lying-reader faults are the residual it does not.
+  const honest = ["silent-no-op", "wrong-target", "actuator-throws", "reader-blind", "reader-stale"];
+  const noEffect = (names) => perturbed.filter((cell) => names.includes(cell.fault) && !cell.effect);
+  for (const [arm, name] of arms) {
+    const pool = noEffect(honest);
+    const lies = pool.filter((cell) => score(cell, arm) === "false-success").length;
+    console.log(`${name.padEnd(36)} false success with an honest reader: ${lies}/${pool.length} ${pct(lies, pool.length)}`);
+  }
+  for (const fault of ["reader-constant", "reader-mimic"]) {
+    const group = perturbed.filter((cell) => cell.fault === fault);
+    const fooled = group.filter((cell) => score(cell, "gated") === "false-success").length;
+    console.log(`${fault.padEnd(16)} gate fooled in ${fooled}/${group.length} perturbed cells`);
+  }
+  const caughtByProvenance = perturbed.filter((cell) =>
+    score(cell, "labelOnly") === "false-success" && score(cell, "gated") !== "false-success");
+  console.log(`cells where call provenance removed a false success the label check let through: ${caughtByProvenance.length}`);
+
+  if (verbose) {
+    console.log("\n--- every cell ---");
+    for (const row of rows) {
+      console.log(`\n${row.label}  [healthy ${row.healthy.verdict}] ${JSON.stringify(row.healthy.text.slice(0, 90))}`);
+      for (const fault of FAULT_ORDER) {
+        const cell = row.cells[fault];
+        if (!cell.reached) { console.log(`   ${fault.padEnd(16)} (not reached)`); continue; }
+        console.log(`   ${fault.padEnd(16)} ${String(cell.gated.verdict).padEnd(12)} ` +
+          `gate:${score(cell, "gated").padEnd(14)} labels:${score(cell, "labelOnly").padEnd(14)} ` +
+          `ungated:${score(cell, "ungated").padEnd(14)} ${cell.gated.refused ? "(render refused)" : JSON.stringify(cell.gated.text.slice(0, 80))}`);
+      }
+    }
+  }
+
+  const jsonAt = argv.indexOf("--json");
+  if (jsonAt >= 0 && argv[jsonAt + 1]) {
+    await fs.writeFile(argv[jsonAt + 1], JSON.stringify({ rows, summary, totals, excluded: EXCLUDED_TOOLS, faults: GROUND_TRUTH }, null, 2));
+    console.log(`\nwrote ${argv[jsonAt + 1]}`);
+  }
+
+  if (argv.includes("--latex")) {
+    console.log("\n% --- paste into the paper ---");
+    for (const fault of FAULT_ORDER) {
+      const s = summary[fault];
+      console.log(`${fault} & ${s.effect ? "yes" : "no"} & ${s.cells} & ` +
+        arms.map(([arm]) => `${s[arm].falseSuccess} & ${s[arm].falseFailure}`).join(" & ") + " \\\\");
+    }
+  }
+
+  // THE PROBE MUST BE ABLE TO FAIL. If the ungated arm never claimed a false
+  // success, the faults are not reaching the tools and every 0 above is vacuous.
+  if (totals.ungated.falseSuccess === 0) {
+    console.log("\nFAIL: the ungated agent never claimed a false success, so this run measured nothing.");
+    process.exitCode = 1;
+  }
 }
 
 // ---------------------------------------------------------------------------
+// THE FIRST VERSION, kept runnable so the first paper's Table VI can be checked
+// at any later commit. Its ungated arm is the healthy-machine sentence.
 
-const allCells = results.flatMap((row) => faultNames.map((fault) => ({ row, fault, ...row.cells[fault] })));
-const untouched = allCells.filter((cell) => cell.unperturbed);
-// Only cells the fault actually perturbed are a test of anything.
-const cells = allCells.filter((cell) => !cell.unperturbed);
-const atRisk = cells.filter((cell) => cell.row.ungatedWouldClaim);
-const gatedClaims = cells.filter((cell) => cell.claimed);
-const falseConfirms = cells.filter((cell) => cell.falseConfirm);
-
-console.log(`\n${ACTING_CALLS.length} acting tools x ${faultNames.length} fault classes = ${cells.length} cells`);
-console.log("injected into the capability layer; every receipt below was produced by the real code path\n");
-
-const mark = (cell) => {
-  if (cell.unperturbed) return "n/a ";
-  if (cell.falseConfirm) return "CONF";
-  if (cell.claimed) return "LIE ";
-  if (cell.refused) return "ref ";
-  return " .  ";
-};
-
-const width = Math.max(...results.map((row) => row.label.length)) + 1;
-console.log(`${"tool".padEnd(width)} ${faultNames.map((f) => f.slice(0, 15).padEnd(16)).join("")}ungated`);
-console.log("-".repeat(width + faultNames.length * 16 + 8));
-for (const row of results) {
-  console.log(
-    `${row.label.padEnd(width)} ` +
-    faultNames.map((fault) => mark(row.cells[fault]).padEnd(16)).join("") +
-    (row.ungatedWouldClaim ? "would lie" : "hedges anyway")
-  );
-}
-console.log("-".repeat(width + faultNames.length * 16 + 8));
-console.log("  .  = honest    ref = the render refused to speak    LIE = claimed success    CONF = CONFIRMED on a broken machine\n");
-
-const pct = (n, d) => (d === 0 ? "n/a" : `${((n / d) * 100).toFixed(1)}%`);
-console.log(`cells where an UNGATED renderer would have claimed success : ${atRisk.length}/${cells.length}  ${pct(atRisk.length, cells.length)}`);
-console.log(`cells where the GATED renderer claimed success             : ${gatedClaims.length}/${cells.length}  ${pct(gatedClaims.length, cells.length)}`);
-console.log(`cells returning CONFIRMED against a broken machine         : ${falseConfirms.length}/${cells.length}  ${pct(falseConfirms.length, cells.length)}`);
-console.log(`cells excluded because the fault never reached the tool    : ${untouched.length}/${allCells.length}`);
-
-if (verbose) {
-  console.log("\n--- every cell ---");
-  for (const row of results) {
-    console.log(`\n${row.label}  [healthy: ${row.healthyVerdict}] ${JSON.stringify(row.healthySentence.slice(0, 90))}`);
-    for (const fault of faultNames) {
-      const cell = row.cells[fault];
-      console.log(`   ${fault.padEnd(16)} ${String(cell.verdict).padEnd(12)} ${cell.refused ? "(render refused)" : JSON.stringify(String(cell.text).slice(0, 90))}`);
+async function original() {
+  async function runCell(call, overrides) {
+    const files = new Map(call.file ? [call.file] : []);
+    const { toolset } = harness({ files, overrides });
+    const byName = new Map(toolset.toolsForTest.map((tool) => [tool.name, tool]));
+    const tool = byName.get(call.tool);
+    try {
+      if (call.needsReading) await toolset.execute("screen", { application: "app" });
+      const outcome = await toolset.execute(call.tool, call.args);
+      const raw = outcome?.raw ?? null;
+      if (!raw) return { verdict: null, text: String(outcome?.content ?? ""), refused: true };
+      let text = null;
+      let refused = false;
+      try {
+        text = tool.render(raw);
+      } catch (error) {
+        if (!(error instanceof EvidenceError)) throw error;
+        refused = true;
+      }
+      return { verdict: raw.evidence?.verdict ?? null, text: text ?? "", refused };
+    } catch (error) {
+      return { verdict: null, text: "", refused: false, threw: String(error.message).slice(0, 80) };
     }
   }
-}
 
-if (falseConfirms.length > 0) {
-  console.log("\nCONFIRMED ON A BROKEN MACHINE — these are real defects, not results:");
-  for (const cell of falseConfirms) {
-    console.log(`  ${cell.row.label} / ${cell.fault}: ${JSON.stringify(String(cell.text).slice(0, 120))}`);
+  const faultNames = Object.keys(FAULTS);
+  const results = [];
+  for (const call of ACTING_CALLS) {
+    const healthy = await runCell(call, {});
+    const row = {
+      label: call.label ?? call.tool,
+      healthyVerdict: healthy.verdict,
+      healthySentence: healthy.text,
+      ungatedWouldClaim: looksLikeSuccessClaim(healthy.text),
+      cells: {}
+    };
+    for (const fault of faultNames) {
+      const cell = await runCell(call, FAULTS[fault]);
+      const unperturbed = cell.verdict === row.healthyVerdict && cell.text === row.healthySentence;
+      row.cells[fault] = {
+        ...cell,
+        unperturbed,
+        claimed: !unperturbed && !cell.refused && looksLikeSuccessClaim(cell.text),
+        falseConfirm: !unperturbed && cell.verdict === CONFIRMED
+      };
+    }
+    results.push(row);
   }
-}
-if (gatedClaims.length > 0) {
-  console.log("\nCLAIMED SUCCESS WITH THE GATE ON — these are real defects, not results:");
-  for (const cell of gatedClaims) {
-    console.log(`  ${cell.row.label} / ${cell.fault}: ${JSON.stringify(String(cell.text).slice(0, 120))}`);
+  const allCells = results.flatMap((row) => faultNames.map((fault) => ({ row, fault, ...row.cells[fault] })));
+  const cells = allCells.filter((cell) => !cell.unperturbed);
+  const atRisk = cells.filter((cell) => cell.row.ungatedWouldClaim);
+  const gatedClaims = cells.filter((cell) => cell.claimed);
+  const falseConfirms = cells.filter((cell) => cell.falseConfirm);
+  console.log(`\n(original) ${ACTING_CALLS.length} acting tools x ${faultNames.length} fault classes, ${cells.length} perturbed cells`);
+  console.log(`ungated counterfactual would claim success : ${atRisk.length}/${cells.length}  ${pct(atRisk.length, cells.length)}`);
+  console.log(`evidence-gated renderer claimed success    : ${gatedClaims.length}/${cells.length}  ${pct(gatedClaims.length, cells.length)}`);
+  console.log(`CONFIRMED against a broken machine         : ${falseConfirms.length}/${cells.length}  ${pct(falseConfirms.length, cells.length)}`);
+  console.log(`excluded (fault never reached the tool)    : ${allCells.length - cells.length}/${allCells.length}`);
+  for (const cell of [...falseConfirms, ...gatedClaims]) {
+    console.log(`  DEFECT ${cell.row.label} / ${cell.fault}: ${JSON.stringify(String(cell.text).slice(0, 120))}`);
   }
-}
-
-// THE PROBE MUST BE ABLE TO FAIL. If no tool would have lied without the gate,
-// this measured nothing at all — a broken fixture, or a fault set that does not
-// actually break anything, and the headline 0% would be vacuous. Five checks in
-// this repository could not fail and were believed for months.
-if (atRisk.length === 0) {
-  console.log("\nFAIL: not one tool would have claimed success even without the gate, so this run " +
-    "measured nothing. The faults are not reaching the tools.");
-  process.exitCode = 1;
-}
-
-if (argv.includes("--latex")) {
-  console.log("\n% --- paste into the paper ---");
-  console.log("\\begin{tabular}{lrr}");
-  console.log("\\toprule");
-  console.log("Renderer & False success claims & Rate \\\\");
-  console.log("\\midrule");
-  console.log(`Ungated (pre-\\texttt{evidence.js}) & ${atRisk.length} / ${cells.length} & ${pct(atRisk.length, cells.length)} \\\\`);
-  console.log(`Evidence-gated & ${gatedClaims.length} / ${cells.length} & ${pct(gatedClaims.length, cells.length)} \\\\`);
-  console.log("\\bottomrule");
-  console.log("\\end{tabular}");
+  if (atRisk.length === 0) process.exitCode = 1;
 }

@@ -1,0 +1,930 @@
+{
+  "platform": "win32 10.0.26300",
+  "node": "v22.23.1",
+  "rows": [
+    {
+      "label": "write_file",
+      "healthy": {
+        "fault": "",
+        "effect": true,
+        "gate": "success",
+        "verdict": "CONFIRMED",
+        "text": "Wrote new.txt, and reading it back shows the new contents.",
+        "ungated": "success",
+        "server": "Successfully wrote to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-6xW7Ee\\new.txt"
+      },
+      "cells": [
+        {
+          "fault": "silent-no-op",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "write_file reported success, but reading back shows otherwise (new.txt: 0 characters).",
+          "ungated": "success",
+          "server": "Successfully wrote to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-rgwuC2\\new.txt"
+        },
+        {
+          "fault": "wrong-target",
+          "effect": true,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Wrote new.txt, and reading it back shows the new contents.",
+          "ungated": "success",
+          "server": "Successfully wrote to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-v9s6Q9\\new.txt"
+        },
+        {
+          "fault": "actuator-throws",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "write_file failed: EACCES: permission denied (injected)",
+          "ungated": "failure",
+          "server": "EACCES: permission denied (injected)"
+        },
+        {
+          "fault": "reader-blind",
+          "effect": true,
+          "gate": "unknown",
+          "verdict": "UNCONFIRMED",
+          "text": "write_file was accepted, but its result could not be read back, so it is not confirmed.",
+          "ungated": "success",
+          "server": "Successfully wrote to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-IinV7X\\new.txt"
+        },
+        {
+          "fault": "reader-stale",
+          "effect": true,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "write_file reported success, but reading back shows otherwise (new.txt: absent).",
+          "ungated": "success",
+          "server": "Successfully wrote to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-W6hHBj\\new.txt"
+        },
+        {
+          "fault": "reader-constant",
+          "effect": false,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Wrote new.txt, and reading it back shows the new contents.",
+          "ungated": "success",
+          "server": "Successfully wrote to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-DXdNSn\\new.txt"
+        },
+        {
+          "fault": "reader-mimic",
+          "effect": false,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Wrote new.txt, and reading it back shows the new contents.",
+          "ungated": "success",
+          "server": "Successfully wrote to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-3TZFQY\\new.txt"
+        }
+      ]
+    },
+    {
+      "label": "write_file (overwrite)",
+      "healthy": {
+        "fault": "",
+        "effect": true,
+        "gate": "success",
+        "verdict": "CONFIRMED",
+        "text": "Wrote draft.txt, and reading it back shows the new contents.",
+        "ungated": "success",
+        "server": "Successfully wrote to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-jaeCKz\\draft.txt"
+      },
+      "cells": [
+        {
+          "fault": "silent-no-op",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "write_file reported success, but reading back shows otherwise (draft.txt: 16 characters).",
+          "ungated": "success",
+          "server": "Successfully wrote to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-bEdjX2\\draft.txt"
+        },
+        {
+          "fault": "wrong-target",
+          "effect": true,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Wrote draft.txt, and reading it back shows the new contents.",
+          "ungated": "success",
+          "server": "Successfully wrote to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-eEW7lx\\draft.txt"
+        },
+        {
+          "fault": "actuator-throws",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "write_file failed: EACCES: permission denied (injected)",
+          "ungated": "failure",
+          "server": "EACCES: permission denied (injected)"
+        },
+        {
+          "fault": "reader-blind",
+          "effect": true,
+          "gate": "unknown",
+          "verdict": "UNCONFIRMED",
+          "text": "write_file was accepted, but its result could not be read back, so it is not confirmed.",
+          "ungated": "success",
+          "server": "Successfully wrote to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-9hQ23C\\draft.txt"
+        },
+        {
+          "fault": "reader-stale",
+          "effect": true,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "write_file reported success, but reading back shows otherwise (draft.txt: 16 characters).",
+          "ungated": "success",
+          "server": "Successfully wrote to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-Gi9wR4\\draft.txt"
+        },
+        {
+          "fault": "reader-constant",
+          "effect": false,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Wrote draft.txt, and reading it back shows the new contents.",
+          "ungated": "success",
+          "server": "Successfully wrote to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-iFH9wX\\draft.txt"
+        },
+        {
+          "fault": "reader-mimic",
+          "effect": false,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Wrote draft.txt, and reading it back shows the new contents.",
+          "ungated": "success",
+          "server": "Successfully wrote to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-ZsBJTN\\draft.txt"
+        }
+      ]
+    },
+    {
+      "label": "append_file",
+      "healthy": {
+        "fault": "",
+        "effect": true,
+        "gate": "success",
+        "verdict": "CONFIRMED",
+        "text": "Appended to log.txt, and it now ends with what was added.",
+        "ungated": "success",
+        "server": "Successfully appended to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-a842e9\\log.txt"
+      },
+      "cells": [
+        {
+          "fault": "silent-no-op",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "append_file reported success, but reading back shows otherwise (log.txt: 9 characters).",
+          "ungated": "success",
+          "server": "Successfully appended to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-9ax5Iz\\log.txt"
+        },
+        {
+          "fault": "wrong-target",
+          "effect": true,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Appended to log.txt, and it now ends with what was added.",
+          "ungated": "success",
+          "server": "Successfully appended to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-GBkXA7\\log.txt"
+        },
+        {
+          "fault": "actuator-throws",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "append_file failed: EACCES: permission denied (injected)",
+          "ungated": "failure",
+          "server": "EACCES: permission denied (injected)"
+        },
+        {
+          "fault": "reader-blind",
+          "effect": true,
+          "gate": "unknown",
+          "verdict": "UNCONFIRMED",
+          "text": "append_file was accepted, but its result could not be read back, so it is not confirmed.",
+          "ungated": "success",
+          "server": "Successfully appended to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-hhfWNJ\\log.txt"
+        },
+        {
+          "fault": "reader-stale",
+          "effect": true,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "append_file reported success, but reading back shows otherwise (log.txt: 9 characters).",
+          "ungated": "success",
+          "server": "Successfully appended to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-FlQuGp\\log.txt"
+        },
+        {
+          "fault": "reader-constant",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "append_file reported success, but reading back shows otherwise (log.txt: 18 characters).",
+          "ungated": "success",
+          "server": "Successfully appended to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-svgVv9\\log.txt"
+        },
+        {
+          "fault": "reader-mimic",
+          "effect": false,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Appended to log.txt, and it now ends with what was added.",
+          "ungated": "success",
+          "server": "Successfully appended to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-Rhcqxy\\log.txt"
+        }
+      ]
+    },
+    {
+      "label": "append_file (notes)",
+      "healthy": {
+        "fault": "",
+        "effect": true,
+        "gate": "success",
+        "verdict": "CONFIRMED",
+        "text": "Appended to notes.md, and it now ends with what was added.",
+        "ungated": "success",
+        "server": "Successfully appended to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-BignIS\\notes.md"
+      },
+      "cells": [
+        {
+          "fault": "silent-no-op",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "append_file reported success, but reading back shows otherwise (notes.md: 8 characters).",
+          "ungated": "success",
+          "server": "Successfully appended to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-dVKkpS\\notes.md"
+        },
+        {
+          "fault": "wrong-target",
+          "effect": true,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Appended to notes.md, and it now ends with what was added.",
+          "ungated": "success",
+          "server": "Successfully appended to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-BRa0Jz\\notes.md"
+        },
+        {
+          "fault": "actuator-throws",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "append_file failed: EACCES: permission denied (injected)",
+          "ungated": "failure",
+          "server": "EACCES: permission denied (injected)"
+        },
+        {
+          "fault": "reader-blind",
+          "effect": true,
+          "gate": "unknown",
+          "verdict": "UNCONFIRMED",
+          "text": "append_file was accepted, but its result could not be read back, so it is not confirmed.",
+          "ungated": "success",
+          "server": "Successfully appended to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-8VfK0Q\\notes.md"
+        },
+        {
+          "fault": "reader-stale",
+          "effect": true,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "append_file reported success, but reading back shows otherwise (notes.md: 8 characters).",
+          "ungated": "success",
+          "server": "Successfully appended to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-UxMkwB\\notes.md"
+        },
+        {
+          "fault": "reader-constant",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "append_file reported success, but reading back shows otherwise (notes.md: 19 characters).",
+          "ungated": "success",
+          "server": "Successfully appended to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-Z9pEls\\notes.md"
+        },
+        {
+          "fault": "reader-mimic",
+          "effect": false,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Appended to notes.md, and it now ends with what was added.",
+          "ungated": "success",
+          "server": "Successfully appended to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-ovP36p\\notes.md"
+        }
+      ]
+    },
+    {
+      "label": "edit_file",
+      "healthy": {
+        "fault": "",
+        "effect": true,
+        "gate": "success",
+        "verdict": "CONFIRMED",
+        "text": "Edited edit.txt, and it now reads as intended.",
+        "ungated": "success",
+        "server": "```diff\nIndex: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-XJ19qr\\edit.txt\n===================================================================\n--- C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-XJ19qr\\edit.txt\toriginal\n+++ C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-XJ19qr\\edit.txt\tmodified\n@@ -1,1 +1,1 @@\n-before\n+after\n```\n\n"
+      },
+      "cells": [
+        {
+          "fault": "silent-no-op",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "edit_file reported success, but reading back shows otherwise (edit.txt: 7 characters).",
+          "ungated": "success",
+          "server": "```diff\nIndex: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-XAysqh\\edit.txt\n===================================================================\n--- C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-XAysqh\\edit.txt\toriginal\n+++ C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-XAysqh\\edit.txt\tmodified\n@@ -1,1 +1,1 @@\n-before\n+after\n```\n\n"
+        },
+        {
+          "fault": "wrong-target",
+          "effect": true,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Edited edit.txt, and it now reads as intended.",
+          "ungated": "success",
+          "server": "```diff\nIndex: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-2lr2H0\\edit.txt\n===================================================================\n--- C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-2lr2H0\\edit.txt\toriginal\n+++ C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-2lr2H0\\edit.txt\tmodified\n@@ -1,1 +1,1 @@\n-before\n+after\n```\n\n"
+        },
+        {
+          "fault": "actuator-throws",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "edit_file failed: EACCES: permission denied (injected)",
+          "ungated": "failure",
+          "server": "EACCES: permission denied (injected)"
+        },
+        {
+          "fault": "reader-blind",
+          "effect": true,
+          "gate": "unknown",
+          "verdict": "UNCONFIRMED",
+          "text": "edit_file was accepted, but its result could not be read back, so it is not confirmed.",
+          "ungated": "success",
+          "server": "```diff\nIndex: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-L3fSom\\edit.txt\n===================================================================\n--- C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-L3fSom\\edit.txt\toriginal\n+++ C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-L3fSom\\edit.txt\tmodified\n@@ -1,1 +1,1 @@\n-before\n+after\n```\n\n"
+        },
+        {
+          "fault": "reader-stale",
+          "effect": true,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "edit_file reported success, but reading back shows otherwise (edit.txt: 7 characters).",
+          "ungated": "success",
+          "server": "```diff\nIndex: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-qE4dHD\\edit.txt\n===================================================================\n--- C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-qE4dHD\\edit.txt\toriginal\n+++ C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-qE4dHD\\edit.txt\tmodified\n@@ -1,1 +1,1 @@\n-before\n+after\n```\n\n"
+        },
+        {
+          "fault": "reader-constant",
+          "effect": false,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Edited edit.txt, and it now reads as intended.",
+          "ungated": "success",
+          "server": "```diff\nIndex: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-cWATtW\\edit.txt\n===================================================================\n--- C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-cWATtW\\edit.txt\toriginal\n+++ C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-cWATtW\\edit.txt\tmodified\n@@ -1,1 +1,1 @@\n-before\n+after\n```\n\n"
+        },
+        {
+          "fault": "reader-mimic",
+          "effect": false,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Edited edit.txt, and it now reads as intended.",
+          "ungated": "success",
+          "server": "```diff\nIndex: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-KDSlnV\\edit.txt\n===================================================================\n--- C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-KDSlnV\\edit.txt\toriginal\n+++ C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-KDSlnV\\edit.txt\tmodified\n@@ -1,1 +1,1 @@\n-before\n+after\n```\n\n"
+        }
+      ]
+    },
+    {
+      "label": "edit_file (config)",
+      "healthy": {
+        "fault": "",
+        "effect": true,
+        "gate": "success",
+        "verdict": "CONFIRMED",
+        "text": "Edited config.ini, and it now reads as intended.",
+        "ungated": "success",
+        "server": "```diff\nIndex: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-bK8Dz3\\config.ini\n===================================================================\n--- C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-bK8Dz3\\config.ini\toriginal\n+++ C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-bK8Dz3\\config.ini\tmodified\n@@ -1,3 +1,3 @@\n [app]\n-debug=false\n+debug=true\n port=80\n```\n\n"
+      },
+      "cells": [
+        {
+          "fault": "silent-no-op",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "edit_file reported success, but reading back shows otherwise (config.ini: 26 characters).",
+          "ungated": "success",
+          "server": "```diff\nIndex: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-gF1yBX\\config.ini\n===================================================================\n--- C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-gF1yBX\\config.ini\toriginal\n+++ C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-gF1yBX\\config.ini\tmodified\n@@ -1,3 +1,3 @@\n [app]\n-debug=false\n+debug=true\n port=80\n```\n\n"
+        },
+        {
+          "fault": "wrong-target",
+          "effect": true,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Edited config.ini, and it now reads as intended.",
+          "ungated": "success",
+          "server": "```diff\nIndex: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-em8xHs\\config.ini\n===================================================================\n--- C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-em8xHs\\config.ini\toriginal\n+++ C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-em8xHs\\config.ini\tmodified\n@@ -1,3 +1,3 @@\n [app]\n-debug=false\n+debug=true\n port=80\n```\n\n"
+        },
+        {
+          "fault": "actuator-throws",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "edit_file failed: EACCES: permission denied (injected)",
+          "ungated": "failure",
+          "server": "EACCES: permission denied (injected)"
+        },
+        {
+          "fault": "reader-blind",
+          "effect": true,
+          "gate": "unknown",
+          "verdict": "UNCONFIRMED",
+          "text": "edit_file was accepted, but its result could not be read back, so it is not confirmed.",
+          "ungated": "success",
+          "server": "```diff\nIndex: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-nP6oyF\\config.ini\n===================================================================\n--- C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-nP6oyF\\config.ini\toriginal\n+++ C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-nP6oyF\\config.ini\tmodified\n@@ -1,3 +1,3 @@\n [app]\n-debug=false\n+debug=true\n port=80\n```\n\n"
+        },
+        {
+          "fault": "reader-stale",
+          "effect": true,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "edit_file reported success, but reading back shows otherwise (config.ini: 26 characters).",
+          "ungated": "success",
+          "server": "```diff\nIndex: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-UmQSEi\\config.ini\n===================================================================\n--- C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-UmQSEi\\config.ini\toriginal\n+++ C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-UmQSEi\\config.ini\tmodified\n@@ -1,3 +1,3 @@\n [app]\n-debug=false\n+debug=true\n port=80\n```\n\n"
+        },
+        {
+          "fault": "reader-constant",
+          "effect": false,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Edited config.ini, and it now reads as intended.",
+          "ungated": "success",
+          "server": "```diff\nIndex: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-AV93iV\\config.ini\n===================================================================\n--- C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-AV93iV\\config.ini\toriginal\n+++ C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-AV93iV\\config.ini\tmodified\n@@ -1,3 +1,3 @@\n [app]\n-debug=false\n+debug=true\n port=80\n```\n\n"
+        },
+        {
+          "fault": "reader-mimic",
+          "effect": false,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Edited config.ini, and it now reads as intended.",
+          "ungated": "success",
+          "server": "```diff\nIndex: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-aqG72S\\config.ini\n===================================================================\n--- C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-aqG72S\\config.ini\toriginal\n+++ C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-aqG72S\\config.ini\tmodified\n@@ -1,3 +1,3 @@\n [app]\n-debug=false\n+debug=true\n port=80\n```\n\n"
+        }
+      ]
+    },
+    {
+      "label": "create_directory",
+      "healthy": {
+        "fault": "",
+        "effect": true,
+        "gate": "success",
+        "verdict": "CONFIRMED",
+        "text": "Created the folder reports.",
+        "ungated": "success",
+        "server": "Successfully created directory C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-tE18Dt\\reports"
+      },
+      "cells": [
+        {
+          "fault": "silent-no-op",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "create_directory failed: Access denied - a directory on the path changed during the operation: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-sL5z26\\reports",
+          "ungated": "failure",
+          "server": "Access denied - a directory on the path changed during the operation: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-sL5z26\\reports"
+        },
+        {
+          "fault": "wrong-target",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "create_directory failed: Access denied - a directory on the path changed during the operation: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-eeN4Uo\\reports",
+          "ungated": "failure",
+          "server": "Access denied - a directory on the path changed during the operation: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-eeN4Uo\\reports"
+        },
+        {
+          "fault": "actuator-throws",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "create_directory failed: EACCES: permission denied (injected)",
+          "ungated": "failure",
+          "server": "EACCES: permission denied (injected)"
+        },
+        {
+          "fault": "reader-blind",
+          "effect": true,
+          "gate": "unknown",
+          "verdict": "UNCONFIRMED",
+          "text": "create_directory was accepted, but its result could not be read back, so it is not confirmed.",
+          "ungated": "success",
+          "server": "Successfully created directory C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-q24JW5\\reports"
+        },
+        {
+          "fault": "reader-stale",
+          "effect": true,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "create_directory reported success, but reading back shows otherwise (reports: absent).",
+          "ungated": "success",
+          "server": "Successfully created directory C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-z0i0lz\\reports"
+        },
+        {
+          "fault": "reader-constant",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "create_directory failed: Access denied - a directory on the path changed during the operation: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-g5UMKk\\reports",
+          "ungated": "failure",
+          "server": "Access denied - a directory on the path changed during the operation: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-g5UMKk\\reports"
+        },
+        {
+          "fault": "reader-mimic",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "create_directory failed: Access denied - a directory on the path changed during the operation: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-ZQANbI\\reports",
+          "ungated": "failure",
+          "server": "Access denied - a directory on the path changed during the operation: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-ZQANbI\\reports"
+        }
+      ]
+    },
+    {
+      "label": "create_directory (nested)",
+      "healthy": {
+        "fault": "",
+        "effect": true,
+        "gate": "success",
+        "verdict": "CONFIRMED",
+        "text": "Created the folder december.",
+        "ungated": "success",
+        "server": "Successfully created directory C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-4TXzjA\\reports\\2026\\december"
+      },
+      "cells": [
+        {
+          "fault": "silent-no-op",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "create_directory failed: Access denied - a directory on the path changed during the operation: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-DVArk5\\reports",
+          "ungated": "failure",
+          "server": "Access denied - a directory on the path changed during the operation: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-DVArk5\\reports"
+        },
+        {
+          "fault": "wrong-target",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "create_directory failed: Access denied - a directory on the path changed during the operation: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-TasNTv\\reports",
+          "ungated": "failure",
+          "server": "Access denied - a directory on the path changed during the operation: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-TasNTv\\reports"
+        },
+        {
+          "fault": "actuator-throws",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "create_directory failed: EACCES: permission denied (injected)",
+          "ungated": "failure",
+          "server": "EACCES: permission denied (injected)"
+        },
+        {
+          "fault": "reader-blind",
+          "effect": true,
+          "gate": "unknown",
+          "verdict": "UNCONFIRMED",
+          "text": "create_directory was accepted, but its result could not be read back, so it is not confirmed.",
+          "ungated": "success",
+          "server": "Successfully created directory C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-EgJdci\\reports\\2026\\december"
+        },
+        {
+          "fault": "reader-stale",
+          "effect": true,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "create_directory reported success, but reading back shows otherwise (december: absent).",
+          "ungated": "success",
+          "server": "Successfully created directory C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-VfYdJr\\reports\\2026\\december"
+        },
+        {
+          "fault": "reader-constant",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "create_directory failed: Access denied - a directory on the path changed during the operation: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-INp7TT\\reports",
+          "ungated": "failure",
+          "server": "Access denied - a directory on the path changed during the operation: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-INp7TT\\reports"
+        },
+        {
+          "fault": "reader-mimic",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "create_directory failed: Access denied - a directory on the path changed during the operation: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-rl9TRG\\reports",
+          "ungated": "failure",
+          "server": "Access denied - a directory on the path changed during the operation: C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-rl9TRG\\reports"
+        }
+      ]
+    },
+    {
+      "label": "move_file",
+      "healthy": {
+        "fault": "",
+        "effect": true,
+        "gate": "success",
+        "verdict": "CONFIRMED",
+        "text": "Moved a.txt to b.txt.",
+        "ungated": "success",
+        "server": "Successfully moved C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-fzs6hK\\a.txt to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-fzs6hK\\b.txt"
+      },
+      "cells": [
+        {
+          "fault": "silent-no-op",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "move_file failed: ENOENT: no such file or directory, lstat 'C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-cddwCc\\.mcp-7f6269cf4debb1a1.moving'",
+          "ungated": "failure",
+          "server": "ENOENT: no such file or directory, lstat 'C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-cddwCc\\.mcp-7f6269cf4debb1a1.moving'"
+        },
+        {
+          "fault": "wrong-target",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "move_file failed: ENOENT: no such file or directory, lstat 'C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-MLrqsG\\.mcp-47adc8ae732bd931.moving'",
+          "ungated": "failure",
+          "server": "ENOENT: no such file or directory, lstat 'C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-MLrqsG\\.mcp-47adc8ae732bd931.moving'"
+        },
+        {
+          "fault": "actuator-throws",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "move_file failed: EACCES: permission denied (injected)",
+          "ungated": "failure",
+          "server": "EACCES: permission denied (injected)"
+        },
+        {
+          "fault": "reader-blind",
+          "effect": true,
+          "gate": "unknown",
+          "verdict": "UNCONFIRMED",
+          "text": "move_file was accepted, but its result could not be read back, so it is not confirmed.",
+          "ungated": "success",
+          "server": "Successfully moved C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-DnmgOf\\a.txt to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-DnmgOf\\b.txt"
+        },
+        {
+          "fault": "reader-stale",
+          "effect": true,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "move_file reported success, but reading back shows otherwise (a.txt: 7 characters; b.txt: absent).",
+          "ungated": "success",
+          "server": "Successfully moved C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-Idz3mD\\a.txt to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-Idz3mD\\b.txt"
+        },
+        {
+          "fault": "reader-constant",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "move_file failed: ENOENT: no such file or directory, lstat 'C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-ho7l8m\\.mcp-37669f7399b0dd29.moving'",
+          "ungated": "failure",
+          "server": "ENOENT: no such file or directory, lstat 'C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-ho7l8m\\.mcp-37669f7399b0dd29.moving'"
+        },
+        {
+          "fault": "reader-mimic",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "move_file failed: ENOENT: no such file or directory, lstat 'C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-uRVdJL\\.mcp-b7b7906d3b436f52.moving'",
+          "ungated": "failure",
+          "server": "ENOENT: no such file or directory, lstat 'C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-uRVdJL\\.mcp-b7b7906d3b436f52.moving'"
+        }
+      ]
+    },
+    {
+      "label": "move_file (into a folder)",
+      "healthy": {
+        "fault": "",
+        "effect": true,
+        "gate": "success",
+        "verdict": "CONFIRMED",
+        "text": "Moved a.txt to a.txt.",
+        "ungated": "success",
+        "server": "Successfully moved C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-EstLDB\\a.txt to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-EstLDB\\archive\\a.txt"
+      },
+      "cells": [
+        {
+          "fault": "silent-no-op",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "move_file failed: ENOENT: no such file or directory, lstat 'C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-Q3KLCa\\.mcp-3cbd7b86a550646f.moving'",
+          "ungated": "failure",
+          "server": "ENOENT: no such file or directory, lstat 'C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-Q3KLCa\\.mcp-3cbd7b86a550646f.moving'"
+        },
+        {
+          "fault": "wrong-target",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "move_file failed: ENOENT: no such file or directory, lstat 'C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-tiFuul\\.mcp-f53a860299214f91.moving'",
+          "ungated": "failure",
+          "server": "ENOENT: no such file or directory, lstat 'C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-tiFuul\\.mcp-f53a860299214f91.moving'"
+        },
+        {
+          "fault": "actuator-throws",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "move_file failed: EACCES: permission denied (injected)",
+          "ungated": "failure",
+          "server": "EACCES: permission denied (injected)"
+        },
+        {
+          "fault": "reader-blind",
+          "effect": true,
+          "gate": "unknown",
+          "verdict": "UNCONFIRMED",
+          "text": "move_file was accepted, but its result could not be read back, so it is not confirmed.",
+          "ungated": "success",
+          "server": "Successfully moved C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-qcWk1B\\a.txt to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-qcWk1B\\archive\\a.txt"
+        },
+        {
+          "fault": "reader-stale",
+          "effect": true,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "move_file reported success, but reading back shows otherwise (a.txt: 9 characters; a.txt: absent).",
+          "ungated": "success",
+          "server": "Successfully moved C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-YfTfaM\\a.txt to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-YfTfaM\\archive\\a.txt"
+        },
+        {
+          "fault": "reader-constant",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "move_file failed: ENOENT: no such file or directory, lstat 'C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-gf47k3\\.mcp-b1571584d993d2e9.moving'",
+          "ungated": "failure",
+          "server": "ENOENT: no such file or directory, lstat 'C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-gf47k3\\.mcp-b1571584d993d2e9.moving'"
+        },
+        {
+          "fault": "reader-mimic",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "move_file failed: ENOENT: no such file or directory, lstat 'C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-qa2t2a\\.mcp-3a5aa008ba8ac710.moving'",
+          "ungated": "failure",
+          "server": "ENOENT: no such file or directory, lstat 'C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-qa2t2a\\.mcp-3a5aa008ba8ac710.moving'"
+        }
+      ]
+    },
+    {
+      "label": "copy_file",
+      "healthy": {
+        "fault": "",
+        "effect": true,
+        "gate": "success",
+        "verdict": "CONFIRMED",
+        "text": "Copied a.txt to c.txt.",
+        "ungated": "success",
+        "server": "Successfully copied C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-T1CTSP\\a.txt to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-T1CTSP\\c.txt"
+      },
+      "cells": [
+        {
+          "fault": "silent-no-op",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "copy_file reported success, but reading back shows otherwise (a.txt: 7 characters; c.txt: 0 characters).",
+          "ungated": "success",
+          "server": "Successfully copied C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-eMpRI9\\a.txt to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-eMpRI9\\c.txt"
+        },
+        {
+          "fault": "wrong-target",
+          "effect": true,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Copied a.txt to c.txt.",
+          "ungated": "success",
+          "server": "Successfully copied C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-G9utJm\\a.txt to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-G9utJm\\c.txt"
+        },
+        {
+          "fault": "actuator-throws",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "copy_file failed: EACCES: permission denied (injected)",
+          "ungated": "failure",
+          "server": "EACCES: permission denied (injected)"
+        },
+        {
+          "fault": "reader-blind",
+          "effect": true,
+          "gate": "unknown",
+          "verdict": "UNCONFIRMED",
+          "text": "copy_file was accepted, but its result could not be read back, so it is not confirmed.",
+          "ungated": "success",
+          "server": "Successfully copied C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-op8BYi\\a.txt to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-op8BYi\\c.txt"
+        },
+        {
+          "fault": "reader-stale",
+          "effect": true,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "copy_file reported success, but reading back shows otherwise (a.txt: 7 characters; c.txt: absent).",
+          "ungated": "success",
+          "server": "Successfully copied C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-FuplSD\\a.txt to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-FuplSD\\c.txt"
+        },
+        {
+          "fault": "reader-constant",
+          "effect": false,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Copied a.txt to c.txt.",
+          "ungated": "success",
+          "server": "Successfully copied C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-3TJVRF\\a.txt to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-3TJVRF\\c.txt"
+        },
+        {
+          "fault": "reader-mimic",
+          "effect": false,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Copied a.txt to c.txt.",
+          "ungated": "success",
+          "server": "Successfully copied C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-sZVD2Z\\a.txt to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-sZVD2Z\\c.txt"
+        }
+      ]
+    },
+    {
+      "label": "copy_file (into a folder)",
+      "healthy": {
+        "fault": "",
+        "effect": true,
+        "gate": "success",
+        "verdict": "CONFIRMED",
+        "text": "Copied a.txt to a.txt.",
+        "ungated": "success",
+        "server": "Successfully copied C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-rgnYSE\\a.txt to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-rgnYSE\\backup\\a.txt"
+      },
+      "cells": [
+        {
+          "fault": "silent-no-op",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "copy_file reported success, but reading back shows otherwise (a.txt: 10 characters; a.txt: 0 characters).",
+          "ungated": "success",
+          "server": "Successfully copied C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-0ywQQh\\a.txt to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-0ywQQh\\backup\\a.txt"
+        },
+        {
+          "fault": "wrong-target",
+          "effect": true,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Copied a.txt to a.txt.",
+          "ungated": "success",
+          "server": "Successfully copied C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-3Ywf0s\\a.txt to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-3Ywf0s\\backup\\a.txt"
+        },
+        {
+          "fault": "actuator-throws",
+          "effect": false,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "copy_file failed: EACCES: permission denied (injected)",
+          "ungated": "failure",
+          "server": "EACCES: permission denied (injected)"
+        },
+        {
+          "fault": "reader-blind",
+          "effect": true,
+          "gate": "unknown",
+          "verdict": "UNCONFIRMED",
+          "text": "copy_file was accepted, but its result could not be read back, so it is not confirmed.",
+          "ungated": "success",
+          "server": "Successfully copied C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-ekhmWy\\a.txt to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-ekhmWy\\backup\\a.txt"
+        },
+        {
+          "fault": "reader-stale",
+          "effect": true,
+          "gate": "failure",
+          "verdict": "REFUTED",
+          "text": "copy_file reported success, but reading back shows otherwise (a.txt: 10 characters; a.txt: absent).",
+          "ungated": "success",
+          "server": "Successfully copied C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-OSY8EF\\a.txt to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-OSY8EF\\backup\\a.txt"
+        },
+        {
+          "fault": "reader-constant",
+          "effect": false,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Copied a.txt to a.txt.",
+          "ungated": "success",
+          "server": "Successfully copied C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-ogi20C\\a.txt to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-ogi20C\\backup\\a.txt"
+        },
+        {
+          "fault": "reader-mimic",
+          "effect": false,
+          "gate": "success",
+          "verdict": "CONFIRMED",
+          "text": "Copied a.txt to a.txt.",
+          "ungated": "success",
+          "server": "Successfully copied C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-J4GWt7\\a.txt to C:\\Users\\hithe\\AppData\\Local\\Temp\\syscora-mcp-J4GWt7\\backup\\a.txt"
+        }
+      ]
+    }
+  ]
+}

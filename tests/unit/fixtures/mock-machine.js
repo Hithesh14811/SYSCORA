@@ -36,16 +36,75 @@ export const ELEMENTS = [
   { role: "pane", text: "", bounds: { x: 0, y: 100, width: 1200, height: 500 } }
 ];
 
-export function harness({ files = new Map(), overrides = {}, basePath } = {}) {
+// `intercept(name, fn)` sees every adapter method and capability AFTER the
+// overrides are applied, named as the call ledger names them ("adapter.inspectUi",
+// "capability:clipboard.read"), and returns the function to use instead. The
+// fault experiment uses it to record what readers answered and to make an
+// actuator or a reader answer something else. `toolsetOptions` reaches
+// buildToolset unchanged.
+// `world` sets where the machine starts. The fault experiment needs a machine
+// that is NOT already in the state each act is meant to produce — focus on
+// nothing in particular, another window in front, a document with something in
+// it, a blank page — or a no-op would read back as success. That is the
+// "Volume setup" incident of the paper, recreated by the test instead of by the
+// agent.
+export function harness({ files = new Map(), overrides = {}, basePath, intercept = null, toolsetOptions = {}, world = {} } = {}) {
   const calls = [];
   const record = (name, value) => { calls.push(name); return value; };
   // Undo goes from disabled to enabled the moment something is drawn, which is
   // the application itself saying the document changed.
-  let drawn = false;
+  let drawn = world.drawn === true;
   let clipboard = "on the clipboard";
+  // Stateful for the same reason the clipboard is: since 6 Dec 2026 the volume,
+  // play_music and web_scroll tools read their outcome through a SEPARATE call
+  // after acting (see provenance.js), and a reader that always answered the
+  // same thing would make that second call prove nothing.
+  const volume = { percent: 40, muted: false };
+  let spotifyTitle = null;
+  let scrollY = 0;
+  // A HEALTHY MACHINE MUST LOOK HEALTHY. The fault experiment measures each
+  // verdict against what really happened, so a tool that reports failure on
+  // this machine with no fault injected would be counted as a false failure the
+  // mock invented. Before 6 Dec 2026 `type` and `web_type` reported REFUTED here
+  // (the focused box never held anything) and `window_state`, `close_app` and
+  // `web_click` could never confirm (nothing they act on ever changed). So focus,
+  // typed text, window bounds, the process list, the page URL and a field's
+  // value are now state that the actuators change and the readers report.
+  const elementAt = (x, y) => ELEMENTS.find((element) => element.bounds
+    && x >= element.bounds.x && x <= element.bounds.x + element.bounds.width
+    && y >= element.bounds.y && y <= element.bounds.y + element.bounds.height) ?? null;
+  const boxElement = ELEMENTS.find((element) => element.role === "edit");
+  const focus = {
+    element: world.focus === "pane" ? ELEMENTS.find((element) => element.role === "pane") : boxElement,
+    value: ""
+  };
+  const focusAt = (x, y) => {
+    const element = elementAt(Number(x), Number(y));
+    if (element) focus.element = element;
+    focus.value = "";
+  };
+  const typeInto = (text) => {
+    if (focus.element?.role === "edit") focus.value += String(text ?? "");
+  };
+  const RESTORED = { x: 0, y: 0, width: 1200, height: 800 };
+  const MAXIMIZED = { x: -8, y: -8, width: 1936, height: 1048 };
+  let appBounds = RESTORED;
+  let appRunning = true;
+  let pageUrl = world.pageUrl ?? PAGE.url;
+  const WINDOWS = {
+    9: { windowId: "9", processName: "app", title: "The app" },
+    31: { windowId: "31", processName: "msedge", title: "Example Domain" },
+    77: { windowId: "77", processName: "other", title: "Another window" }
+  };
+  let foreground = String(world.foreground ?? "9");
+  let fieldValue = "";
 
   const adapter = {
-    executeCommand: async (cwd, command) => record("executeCommand", { stdout: "", stderr: "", exitCode: 0, command }),
+    executeCommand: async (cwd, command) => {
+      // Opening a URL hands it to the default browser, which comes to the front.
+      if (/Start-Process/i.test(String(command ?? ""))) foreground = "31";
+      return record("executeCommand", { stdout: "", stderr: "", exitCode: 0, command });
+    },
     inspectCommand: async (name) => record("inspectCommand", {
       checked: true,
       installed: true,
@@ -57,10 +116,12 @@ export function harness({ files = new Map(), overrides = {}, basePath } = {}) {
     }),
     listWindows: async () => record("listWindows", [{
       WindowHandle: 9, ProcessName: "app", MainWindowTitle: "The app",
-      Bounds: { x: 0, y: 0, width: 1200, height: 800 }, Foreground: true
+      Bounds: { ...appBounds }, Foreground: foreground === "9"
     }]),
     listProcessParents: async () => new Map(),
-    listProcesses: async () => record("listProcesses", { processes: [] }),
+    listProcesses: async () => record("listProcesses", {
+      processes: [{ ProcessName: "explorer" }, ...(appRunning ? [{ ProcessName: "app" }] : [])]
+    }),
     inspectUi: async () => record("inspectUi", {
       windows: [{ ProcessName: "app", MainWindowTitle: "The app" }],
       elements: ELEMENTS.map((element) => (
@@ -71,15 +132,19 @@ export function harness({ files = new Map(), overrides = {}, basePath } = {}) {
     readOcr: async () => ({ text: "" }),
     pointerAction: async (kind, inputs) => {
       if (kind === "drag") drawn = true;
+      if (kind === "click" && inputs?.x != null) focusAt(inputs.x, inputs.y);
       return record("pointerAction", { performed: true, x: inputs?.toX ?? 5, y: inputs?.toY ?? 6, from: { x: 1, y: 2 }, to: { x: 3, y: 4 } });
     },
     pointerStroke: async () => { drawn = true; return record("pointerStroke", { performed: true, strokes: 1, durationMs: 40 }); },
     keyboardAction: async () => record("keyboardAction", { performed: true }),
     focusedElement: async () => record("focusedElement", {
-      found: true, name: "Send", value: "", boundingRect: { x: 900, y: 700, width: 40, height: 40 }
+      found: true,
+      name: focus.element?.text ?? "",
+      value: focus.value,
+      boundingRect: { ...(focus.element?.bounds ?? { x: 0, y: 0, width: 1, height: 1 }) }
     }),
     invokeControl: async () => record("invokeControl", { performed: false, reason: "unavailable" }),
-    getForegroundWindow: async () => record("getForegroundWindow", { windowId: "9", processName: "app", title: "The app" }),
+    getForegroundWindow: async () => record("getForegroundWindow", { ...(WINDOWS[foreground] ?? WINDOWS[9]) }),
     getDocumentsPath: () => "C:\\Docs",
     getDesktopPath: () => "C:\\Desktop",
     getDownloadsPath: () => "C:\\Downloads",
@@ -92,21 +157,31 @@ export function harness({ files = new Map(), overrides = {}, basePath } = {}) {
       read: true, windowId: "9", application: "app", title: "The app",
       visibleText: "The app", elements: ELEMENTS
     }),
-    "pointer.clickAt": async (inputs) => ({ performed: true, x: inputs.x, y: inputs.y }),
+    "pointer.clickAt": async (inputs) => { focusAt(inputs.x, inputs.y); return { performed: true, x: inputs.x, y: inputs.y }; },
     "pointer.wheel": async () => ({ performed: true }),
-    "keyboard.type": async () => ({ performed: true }),
-    "keyboard.press": async () => ({ performed: true }),
+    "keyboard.type": async (inputs) => { typeInto(inputs?.text); return { performed: true }; },
+    // Ctrl+N gives the application a new, empty document.
+    "keyboard.press": async (inputs) => {
+      if (/^ctrl\+n$/i.test(String(inputs?.keys ?? ""))) drawn = false;
+      return { performed: true };
+    },
     "application.launch": async (inputs) => ({
       application: inputs.application, windowIdentity: { windowId: "9", title: "The app" }
     }),
-    "application.close": async () => ({ performed: true }),
+    "application.close": async () => { appRunning = false; return { performed: true }; },
     "window.enumerate": async () => ({
-      windows: [{ WindowHandle: 9, ProcessName: "app", MainWindowTitle: "The app", Bounds: { x: 0, y: 0, width: 1200, height: 800 } }]
+      windows: [
+        { WindowHandle: 9, ProcessName: "app", MainWindowTitle: "The app", Bounds: { x: 0, y: 0, width: 1200, height: 800 } },
+        ...(spotifyTitle ? [{ WindowHandle: 12, ProcessName: "Spotify", MainWindowTitle: spotifyTitle, Bounds: { x: 0, y: 0, width: 900, height: 700 } }] : [])
+      ]
     }),
-    "window.activate": async () => ({ performed: true, foregroundWindowId: "9" }),
-    "window.maximize": async () => ({ performed: true }),
-    "window.minimize": async () => ({ performed: true }),
-    "window.restore": async () => ({ performed: true }),
+    "window.activate": async (inputs) => {
+      foreground = String(inputs?.windowId ?? "9");
+      return { performed: true, foregroundWindowId: foreground };
+    },
+    "window.maximize": async () => { appBounds = MAXIMIZED; return { performed: true }; },
+    "window.minimize": async () => { appBounds = { x: -32000, y: -32000, width: 160, height: 28 }; return { performed: true }; },
+    "window.restore": async () => { appBounds = RESTORED; return { performed: true }; },
     "filesystem.read": async (inputs) => {
       const key = String(inputs.filePath).toLowerCase();
       if (!files.has(key)) throw new Error("ENOENT");
@@ -148,30 +223,52 @@ export function harness({ files = new Map(), overrides = {}, basePath } = {}) {
     // make the readback prove nothing.
     "clipboard.read": async () => ({ text: clipboard }),
     "clipboard.write": async (inputs) => { clipboard = String(inputs.text ?? ""); return { performed: true }; },
-    "spotify.track.play": async () => ({
-      available: true, playback: { playing: true, nowPlaying: "Señorita" }
-    }),
-    "browser.launch": async () => ({ launched: true }),
+    "spotify.track.play": async () => {
+      spotifyTitle = "Shawn Mendes, Camila Cabello - Señorita";
+      return { available: true, playback: { playing: true, nowPlaying: "Señorita" } };
+    },
+    "browser.launch": async (inputs) => { if (inputs?.url) pageUrl = String(inputs.url); return { launched: true }; },
     "browser.wait": async () => ({ waited: true }),
-    "browser.currentState": async () => ({ ...PAGE }),
+    "browser.currentState": async () => ({ ...PAGE, url: pageUrl, scroll: { x: 0, y: scrollY } }),
     "browser.inspect": async () => ([{ controlType: "a", text: "Next", clickable: true, href: "https://example.com/next" }]),
-    "browser.read": async () => ({ found: true, text: "Some page text that is long enough to be a page." }),
+    // A read WITH a target is a read of that field's value, as in the real adapter.
+    "browser.read": async (inputs) => (inputs?.target
+      ? { found: true, text: fieldValue }
+      : { found: true, text: "Some page text that is long enough to be a page." }),
     "browser.findBest": async () => ({ found: true, target: DOM_TARGET, textCoverage: 1 }),
     "browser.findField": async () => ({ found: true, target: FIELD_TARGET, label: "Search" }),
-    "browser.click": async () => ({ performed: true, target: DOM_TARGET }),
-    "browser.type": async (inputs) => ({ performed: true, landed: String(inputs.text ?? ""), target: FIELD_TARGET }),
+    // "Next" is a link to /next, so following it moves the page.
+    "browser.click": async () => { pageUrl = "https://example.com/next"; return { performed: true, target: DOM_TARGET }; },
+    "browser.type": async (inputs) => {
+      fieldValue = String(inputs.text ?? "");
+      return { performed: true, landed: fieldValue, target: FIELD_TARGET };
+    },
     "browser.key": async () => ({ performed: true }),
-    "browser.scroll": async () => ({ performed: true, moved: true, scrollBefore: { x: 0, y: 0 }, scrollAfter: { x: 0, y: 600 } }),
+    "browser.scroll": async (inputs) => {
+      const from = scrollY;
+      scrollY = Math.max(0, scrollY + (Number(inputs?.y) || 600));
+      return { performed: true, moved: scrollY !== from, scrollBefore: { x: 0, y: from }, scrollAfter: { x: 0, y: scrollY } };
+    },
     "browser.dismissCookieNotice": async () => ({ performed: true }),
-    "system.volume.inspect": async () => ({ available: true, percent: 40, muted: false, peak: 0 }),
-    "system.volume.set": async (inputs) => ({
-      requestedPercent: inputs.percent, percent: inputs.percent, muted: inputs.mute === true, peak: 0, applied: true
-    }),
+    "system.volume.inspect": async () => ({ available: true, percent: volume.percent, muted: volume.muted, peak: 0 }),
+    "system.volume.set": async (inputs) => {
+      if (Number.isFinite(Number(inputs.percent))) volume.percent = Number(inputs.percent);
+      if (inputs.mute != null) volume.muted = inputs.mute === true;
+      return { requestedPercent: inputs.percent, percent: volume.percent, muted: volume.muted, peak: 0, applied: true };
+    },
     ...overrides.capabilities
   };
 
+  if (intercept) {
+    for (const [name, fn] of Object.entries(adapter)) {
+      if (typeof fn === "function") adapter[name] = intercept(`adapter.${name}`, fn);
+    }
+    for (const [name, fn] of Object.entries(capabilities)) {
+      capabilities[name] = intercept(`capability:${name}`, fn);
+    }
+  }
   const registry = { get: (name) => (capabilities[name] ? { execute: capabilities[name] } : null) };
-  const toolset = buildToolset({ registry, adapter, basePath: basePath ?? "C:\\work" });
+  const toolset = buildToolset({ registry, adapter, basePath: basePath ?? "C:\\work", ...toolsetOptions });
   // This suite deliberately exercises every optional tool, including arbitrary
   // shell and confirmation-gated actions. Production now fails closed when
   // either capability is not explicitly enabled, so the fixture must opt in.
